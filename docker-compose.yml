@@ -1,0 +1,120 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: yegnabet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yegnabet_user
+      POSTGRES_PASSWORD: yegnabet_password
+      POSTGRES_DB: yegnabet
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yegnabet_user -d yegnabet"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: yegnabet-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:RELEASE.2024-03-05T04-48-44Z
+    container_name: yegnabet-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadminpassword
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  createbuckets:
+    image: minio/mc:RELEASE.2024-03-05T05-02-14Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set localminio http://minio:9000 minioadmin minioadminpassword;
+      /usr/bin/mc mb --ignore-existing localminio/room-images;
+      /usr/bin/mc anonymous set download localminio/room-images;
+      exit 0;
+      "
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: yegnabet-api
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DATABASE_URL: "postgresql://yegnabet_user:yegnabet_password@postgres:5432/yegnabet?schema=public"
+      REDIS_URL: "redis://redis:6379"
+      JWT_ACCESS_SECRET: "yegnabet_super_secret_jwt_access_key_2026_dev_only"
+      JWT_REFRESH_SECRET: "yegnabet_super_secret_jwt_refresh_key_2026_dev_only"
+      S3_ENDPOINT: "http://minio:9000"
+      S3_PUBLIC_ENDPOINT: "http://localhost:9000"
+      S3_REGION: "us-east-1"
+      S3_BUCKET: "room-images"
+      S3_ACCESS_KEY: "minioadmin"
+      S3_SECRET_KEY: "minioadminpassword"
+      S3_FORCE_PATH_STYLE: "true"
+      TELEGRAM_BOT_TOKEN: ""
+      TELEGRAM_CHANNEL_ID: "@hibret_tech"
+      SITE_URL: "http://localhost:8080"
+      CORS_ORIGIN: "http://localhost:8080,http://localhost:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: yegnabet-web
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      VITE_API_URL: "http://localhost:4000/api/v1"
+      VITE_WS_URL: "http://localhost:4000"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+

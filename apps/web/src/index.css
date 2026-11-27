@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm, inviting color palette */
+    --background: 30 25% 98%;
+    --foreground: 220 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+
+    /* Warm terracotta primary */
+    --primary: 16 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft cream secondary */
+    --secondary: 30 40% 96%;
+    --secondary-foreground: 220 25% 12%;
+
+    --muted: 30 20% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Warm coral accent */
+    --accent: 24 85% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success green */
+    --success: 140 45% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 16 70% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(220 25% 12% / 0.08), 0 4px 16px -4px hsl(220 25% 12% / 0.12);
+    --shadow-medium: 0 4px 12px -2px hsl(220 25% 12% / 0.1), 0 8px 24px -4px hsl(220 25% 12% / 0.15);
+    --shadow-elevated: 0 8px 24px -4px hsl(220 25% 12% / 0.12), 0 16px 48px -8px hsl(220 25% 12% / 0.2);
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(16 70% 55%) 0%, hsl(24 85% 62%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(30 40% 98%) 0%, hsl(30 30% 95%) 100%);
+    --gradient-card-hover: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(30 20% 98%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 16 70% 55%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 30 15% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 30 15% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 30 15% 95%;
+
+    --primary: 40 92% 58%;
+    --primary-foreground: 220 55% 12%;
+
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 220 25% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 40 92% 58%;
+    --accent-foreground: 220 55% 12%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 140 45% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 220 25% 22%;
+    --input: 220 25% 22%;
+    --ring: 40 92% 58%;
+
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+    --shadow-medium: 0 4px 12px -2px hsl(0 0% 0% / 0.4);
+    --shadow-elevated: 0 8px 24px -4px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 30 15% 95%;
+    --sidebar-primary: 16 70% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 30 15% 95%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 16 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .card-shadow {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-shadow-hover {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .card-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Smooth animations */
+  .transition-smooth {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Mobile bottom nav safe area */
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  /* Room card hover effect */
+  .room-card {
+    @apply transition-smooth;
+  }
+
+  .room-card:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-medium);
+  }
+
+  /* Image gallery styles */
+  .gallery-image {
+    @apply transition-smooth object-cover;
+  }
+
+  .gallery-image:hover {
+    @apply scale-105;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but allow scrolling */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fade in animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  /* Stagger children animation */
+  .stagger-children > * {
+    @apply animate-fade-in;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+}

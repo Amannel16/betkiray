@@ -1,0 +1,655 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearch", "postgresqlExtensions"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AppRole {
+  admin
+  owner
+  renter
+
+  @@map("app_role")
+}
+
+enum ApprovalStatus {
+  pending
+  approved
+  rejected
+
+  @@map("approval_status")
+}
+
+enum NotificationType {
+  listing_approved
+  listing_rejected
+  referral_success
+  reward_earned
+  welcome
+  new_message
+  price_drop
+  saved_search_match
+  boost_expiring
+  viewing_request
+  viewing_status
+  roommate_application_received
+  roommate_application_accepted
+  roommate_application_rejected
+  roommate_listing_approved
+  roommate_listing_rejected
+
+  @@map("notification_type")
+}
+
+enum RoommateListingType {
+  offering_shared_room
+  seeking_roommate
+
+  @@map("roommate_listing_type")
+}
+
+enum RoommateAccommodationType {
+  apartment
+  condo
+  house
+  studio
+  shared_room
+  other
+
+  @@map("roommate_accommodation_type")
+}
+
+enum RoommateProfileCategory {
+  student
+  employee
+  business_owner
+  freelancer
+  other
+
+  @@map("roommate_profile_category")
+}
+
+enum RoommateListingStatus {
+  pending
+  approved
+  rejected
+  closed
+  expired
+
+  @@map("roommate_listing_status")
+}
+
+enum RoommateApplicationStatus {
+  pending
+  accepted
+  rejected
+  withdrawn
+  cancelled
+  completed
+
+  @@map("roommate_application_status")
+}
+
+enum RewardType {
+  boost_credit_days
+  top_contributor_badge
+
+  @@map("reward_type")
+}
+
+enum ViewingStatus {
+  pending
+  accepted
+  rejected
+  rescheduled
+  completed
+  cancelled
+
+  @@map("viewing_status")
+}
+
+enum ReportStatus {
+  pending
+  reviewed
+  dismissed
+  actioned
+
+  @@map("report_status")
+}
+
+enum TelegramPostStatus {
+  pending
+  posted
+  failed
+  updated
+  deleted
+
+  @@map("telegram_post_status")
+}
+
+model User {
+  id              String         @id @default(uuid()) @db.Uuid
+  email           String         @unique
+  passwordHash    String         @map("password_hash")
+  name            String
+  phone           String?
+  phoneVerified   Boolean        @default(false) @map("phone_verified")
+  avatarUrl       String?        @map("avatar_url")
+  status          ApprovalStatus @default(pending)
+  rejectionReason String?        @map("rejection_reason")
+  referralCode    String?        @unique @map("referral_code")
+  referredById    String?        @map("referred_by") @db.Uuid
+  pushToken       String?        @map("push_token")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relations
+  referredBy             User?                   @relation("UserReferrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referredUsers          User[]                  @relation("UserReferrals")
+  roles                  UserRole[]
+  rooms                  Room[]
+  favorites              Favorite[]
+  referralsMade          Referral[]              @relation("Referrer")
+  referralsReceived      Referral[]              @relation("Referred")
+  rewardCredits          RewardCredit[]
+  notifications          Notification[]
+  notificationPreference NotificationPreference?
+  renterConversations    Conversation[]          @relation("RenterConversations")
+  ownerConversations     Conversation[]          @relation("OwnerConversations")
+  sentMessages           Message[]
+  viewingRequests        ViewingRequest[]
+  reportsSubmitted       Report[]
+  refreshTokens          RefreshToken[]
+  passwordResetTokens    PasswordResetToken[]
+  auditLogs              AuditLog[]
+  savedSearches          SavedSearch[]
+  payments               Payment[]
+  roommateListings       RoommateListing[]
+  roommateApplications   RoommateApplication[]
+  savedRoommateListings  SavedRoommateListing[]
+  roommateReports        RoommateReport[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([deletedAt])
+  @@map("profiles")
+}
+
+model UserRole {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  role      AppRole
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, role])
+  @@index([userId])
+  @@map("user_roles")
+}
+
+model Room {
+  id                String         @id @default(uuid()) @db.Uuid
+  title             String
+  description       String         @db.Text
+  shortDescription  String         @map("short_description")
+  size              Int
+  roomsCount        Int            @default(1) @map("rooms_count")
+  bathrooms         Int            @default(1)
+  price             Decimal        @db.Decimal(10, 2)
+  city              String
+  area              String
+  facilities        String[]       @default([])
+  isAvailable       Boolean        @default(true) @map("is_available")
+  ownerId           String         @map("owner_id") @db.Uuid
+  status            ApprovalStatus @default(pending)
+  rejectionReason   String?        @map("rejection_reason")
+  isFeatured        Boolean        @default(false) @map("is_featured")
+  boostExpiresAt    DateTime?      @map("boost_expires_at")
+  isDuplicateLikely Boolean        @default(false) @map("is_duplicate_likely")
+  duplicateOfId     String?        @map("duplicate_of_id") @db.Uuid
+  latitude          Float?
+  longitude         Float?
+  videoUrl          String?        @map("video_url")
+  videoThumbnailUrl String?        @map("video_thumbnail_url")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  owner           User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  images          RoomImage[]
+  favorites       Favorite[]
+  conversations   Conversation[]
+  viewingRequests ViewingRequest[]
+  reports         Report[]
+  telegramPosts   TelegramPost[]
+  payments        Payment[]
+
+  @@index([status, isAvailable, isFeatured(sort: Desc), createdAt(sort: Desc)])
+  @@index([ownerId, createdAt(sort: Desc)])
+  @@index([city])
+  @@index([price])
+  @@index([isFeatured])
+  @@index([deletedAt])
+  @@map("rooms")
+}
+
+model RoomImage {
+  id           String   @id @default(uuid()) @db.Uuid
+  roomId       String   @map("room_id") @db.Uuid
+  url          String
+  thumbnailUrl String?  @map("thumbnail_url")
+  description  String?
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, displayOrder])
+  @@map("room_images")
+}
+
+model Favorite {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  roomId    String   @map("room_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roomId])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([roomId])
+  @@map("favorites")
+}
+
+model Referral {
+  id          String    @id @default(uuid()) @db.Uuid
+  referrerId  String    @map("referrer_id") @db.Uuid
+  referredId  String    @unique @map("referred_id") @db.Uuid
+  status      String    @default("pending") // 'pending' | 'converted'
+  convertedAt DateTime? @map("converted_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  referrer User @relation("Referrer", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred User @relation("Referred", fields: [referredId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId])
+  @@map("referrals")
+}
+
+model RewardCredit {
+  id         String     @id @default(uuid()) @db.Uuid
+  userId     String     @map("user_id") @db.Uuid
+  rewardType RewardType @map("reward_type")
+  amount     Int        @default(0)
+  reason     String?
+  consumed   Boolean    @default(false)
+  createdAt  DateTime   @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("reward_credits")
+}
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  title     String
+  message   String
+  link      String?
+  isRead    Boolean          @default(false) @map("is_read")
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("notifications")
+}
+
+model NotificationPreference {
+  userId                    String   @id @map("user_id") @db.Uuid
+  listing_approved_in_app   Boolean  @default(true)
+  listing_approved_email    Boolean  @default(true)
+  referral_success_in_app   Boolean  @default(true)
+  referral_success_email    Boolean  @default(true)
+  reward_earned_in_app      Boolean  @default(true)
+  reward_earned_email       Boolean  @default(false)
+  new_message_in_app        Boolean  @default(true)
+  new_message_email         Boolean  @default(true)
+  price_drop_in_app         Boolean  @default(true)
+  price_drop_email          Boolean  @default(true)
+  saved_search_match_in_app Boolean  @default(true)
+  saved_search_match_email  Boolean  @default(true)
+  boost_expiring_in_app     Boolean  @default(true)
+  boost_expiring_email      Boolean  @default(true)
+  updatedAt                 DateTime @default(now()) @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
+}
+
+model Conversation {
+  id          String   @id @default(uuid()) @db.Uuid
+  roomId      String   @map("room_id") @db.Uuid
+  renterId    String   @map("renter_id") @db.Uuid
+  ownerId     String   @map("owner_id") @db.Uuid
+  lastMessage String?  @map("last_message")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  room     Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  renter   User      @relation("RenterConversations", fields: [renterId], references: [id], onDelete: Cascade)
+  owner    User      @relation("OwnerConversations", fields: [ownerId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@unique([roomId, renterId, ownerId])
+  @@index([renterId, updatedAt(sort: Desc)])
+  @@index([ownerId, updatedAt(sort: Desc)])
+  @@map("conversations")
+}
+
+model Message {
+  id             String    @id @default(uuid()) @db.Uuid
+  conversationId String    @map("conversation_id") @db.Uuid
+  senderId       String    @map("sender_id") @db.Uuid
+  content        String    @db.Text
+  isRead         Boolean   @default(false) @map("is_read")
+  readAt         DateTime? @map("read_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt(sort: Asc)])
+  @@map("messages")
+}
+
+model ViewingRequest {
+  id            String        @id @default(uuid()) @db.Uuid
+  userId        String        @map("user_id") @db.Uuid
+  roomId        String        @map("room_id") @db.Uuid
+  requestedDate String        @map("requested_date")
+  requestedTime String        @map("requested_time")
+  message       String?
+  status        ViewingStatus @default(pending)
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, createdAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("viewing_requests")
+}
+
+model Report {
+  id         String       @id @default(uuid()) @db.Uuid
+  reporterId String       @map("reporter_id") @db.Uuid
+  roomId     String       @map("room_id") @db.Uuid
+  reason     String
+  details    String?
+  status     ReportStatus @default(pending)
+  adminNotes String?      @map("admin_notes")
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  room     Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([roomId])
+  @@map("reports")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash")
+  family    String
+  isRevoked Boolean  @default(false) @map("is_revoked")
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([family])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash")
+  isUsed    Boolean  @default(false) @map("is_used")
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  adminId    String   @map("admin_id") @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id")
+  oldValues  Json?    @map("old_values")
+  newValues  Json?    @map("new_values")
+  ipAddress  String?  @map("ip_address")
+  userAgent  String?  @map("user_agent")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  admin User @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@index([entityType, entityId])
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_logs")
+}
+
+model TelegramPost {
+  id         String             @id @default(uuid()) @db.Uuid
+  roomId     String             @map("room_id") @db.Uuid
+  channelId  String             @map("channel_id")
+  messageIds Int[]              @map("message_ids")
+  status     TelegramPostStatus @default(pending)
+  attempts   Int                @default(0)
+  lastError  String?            @map("last_error")
+  postedAt   DateTime?          @map("posted_at")
+  createdAt  DateTime           @default(now()) @map("created_at")
+  updatedAt  DateTime           @updatedAt @map("updated_at")
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId])
+  @@index([status])
+  @@map("telegram_posts")
+}
+
+model SavedSearch {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  title     String
+  filters   Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("saved_searches")
+}
+
+model Payment {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  roomId         String?  @map("room_id") @db.Uuid
+  provider       String // 'chapa' | 'telebirr'
+  transactionId  String   @unique @map("transaction_id")
+  amount         Decimal  @db.Decimal(10, 2)
+  currency       String   @default("ETB")
+  status         String // 'pending' | 'completed' | 'failed'
+  idempotencyKey String?  @unique @map("idempotency_key")
+  metadata       Json?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room Room? @relation(fields: [roomId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([status])
+  @@map("payments")
+}
+
+model PhoneVerification {
+  id        String   @id @default(uuid()) @db.Uuid
+  phone     String   @unique
+  otpHash   String   @map("otp_hash")
+  attempts  Int      @default(0)
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([phone])
+  @@map("phone_verifications")
+}
+
+model RoommateListing {
+  id                  String                    @id @default(uuid()) @db.Uuid
+  userId              String                    @map("user_id") @db.Uuid
+  listingType         RoommateListingType       @map("listing_type")
+  title               String
+  description         String                    @db.Text
+  city                String
+  area                String
+  neighborhood        String?
+  latitude            Float?
+  longitude           Float?
+  accommodationType   RoommateAccommodationType @map("accommodation_type")
+  totalRent           Decimal                   @map("total_rent") @db.Decimal(10, 2)
+  monthlyContribution Decimal                   @map("monthly_contribution") @db.Decimal(10, 2)
+  depositAmount       Decimal?                  @default(0) @map("deposit_amount") @db.Decimal(10, 2)
+  utilityExpenses     Decimal?                  @default(0) @map("utility_expenses") @db.Decimal(10, 2)
+  availableSpaces     Int                       @default(1) @map("available_spaces")
+  currentOccupants    Int                       @default(1) @map("current_occupants")
+  maxOccupants        Int                       @default(2) @map("max_occupants")
+  bedrooms            Int                       @default(1)
+  bathrooms           Int                       @default(1)
+  isFurnished         Boolean                   @default(false) @map("is_furnished")
+  amenities           String[]                  @default([])
+  moveInDate          DateTime?                 @map("move_in_date")
+  durationOfStay      String?                   @map("duration_of_stay")
+  profileCategory     RoommateProfileCategory   @map("profile_category")
+  permissionConfirmed Boolean                   @default(true) @map("permission_confirmed")
+  images              String[]                  @default([])
+  videoUrl            String?                   @map("video_url")
+  status              RoommateListingStatus     @default(pending)
+  rejectionReason     String?                   @map("rejection_reason")
+  expiresAt           DateTime?                 @map("expires_at")
+  createdAt           DateTime                  @default(now()) @map("created_at")
+  updatedAt           DateTime                  @default(now()) @updatedAt @map("updated_at")
+  deletedAt           DateTime?                 @map("deleted_at")
+
+  creator      User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  preferences  RoommatePreference?
+  applications RoommateApplication[]
+  savedBy      SavedRoommateListing[]
+  reports      RoommateReport[]
+
+  @@index([status, listingType, city, area])
+  @@index([userId])
+  @@index([monthlyContribution])
+  @@index([deletedAt])
+  @@index([createdAt(sort: Desc)])
+  @@map("roommate_listings")
+}
+
+model RoommatePreference {
+  id                String                   @id @default(uuid()) @db.Uuid
+  listingId         String                   @unique @map("listing_id") @db.Uuid
+  smoking           String?
+  pets              String?
+  cleanliness       String?
+  sleepSchedule     String?                  @map("sleep_schedule")
+  guests            String?
+  workSchedule      String?                  @map("work_schedule")
+  sharedKitchen     String?                  @map("shared_kitchen")
+  livingEnvironment String?                  @map("living_environment")
+  preferredGender   String?                  @map("preferred_gender")
+  preferredCategory RoommateProfileCategory? @map("preferred_category")
+  createdAt         DateTime                 @default(now()) @map("created_at")
+  updatedAt         DateTime                 @default(now()) @updatedAt @map("updated_at")
+
+  listing RoommateListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@map("roommate_preferences")
+}
+
+model RoommateApplication {
+  id                   String                    @id @default(uuid()) @db.Uuid
+  listingId            String                    @map("listing_id") @db.Uuid
+  applicantId          String                    @map("applicant_id") @db.Uuid
+  introduction         String                    @db.Text
+  proposedContribution Decimal?                  @map("proposed_contribution") @db.Decimal(10, 2)
+  intendedMoveInDate   DateTime?                 @map("intended_move_in_date")
+  requirements         String?
+  viewingRequested     Boolean                   @default(false) @map("viewing_requested")
+  status               RoommateApplicationStatus @default(pending)
+  hostNotes            String?                   @map("host_notes")
+  createdAt            DateTime                  @default(now()) @map("created_at")
+  updatedAt            DateTime                  @default(now()) @updatedAt @map("updated_at")
+
+  listing   RoommateListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  applicant User            @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@unique([listingId, applicantId])
+  @@index([listingId, status])
+  @@index([applicantId, status])
+  @@index([createdAt(sort: Desc)])
+  @@map("roommate_applications")
+}
+
+model SavedRoommateListing {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  listingId String   @map("listing_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing RoommateListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listingId])
+  @@index([userId])
+  @@map("saved_roommate_listings")
+}
+
+model RoommateReport {
+  id         String       @id @default(uuid()) @db.Uuid
+  reporterId String       @map("reporter_id") @db.Uuid
+  listingId  String       @map("listing_id") @db.Uuid
+  reason     String
+  details    String?
+  status     ReportStatus @default(pending)
+  adminNotes String?      @map("admin_notes")
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  reporter User            @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  listing  RoommateListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@index([listingId])
+  @@index([status, createdAt(sort: Desc)])
+  @@map("roommate_reports")
+}

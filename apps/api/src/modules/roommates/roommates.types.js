@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ReportStatus = exports.RoommateApplicationStatus = exports.RoommateListingStatus = exports.RoommateProfileCategory = exports.RoommateAccommodationType = exports.RoommateListingType = void 0;
+const shared_1 = require("@yegnabet/shared");
+Object.defineProperty(exports, "RoommateListingType", { enumerable: true, get: function () { return shared_1.RoommateListingType; } });
+Object.defineProperty(exports, "RoommateAccommodationType", { enumerable: true, get: function () { return shared_1.RoommateAccommodationType; } });
+Object.defineProperty(exports, "RoommateProfileCategory", { enumerable: true, get: function () { return shared_1.RoommateProfileCategory; } });
+Object.defineProperty(exports, "RoommateListingStatus", { enumerable: true, get: function () { return shared_1.RoommateListingStatus; } });
+Object.defineProperty(exports, "RoommateApplicationStatus", { enumerable: true, get: function () { return shared_1.RoommateApplicationStatus; } });
+Object.defineProperty(exports, "ReportStatus", { enumerable: true, get: function () { return shared_1.ReportStatus; } });

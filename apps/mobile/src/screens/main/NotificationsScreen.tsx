@@ -130,6 +130,7 @@ const NotificationsScreen: React.FC = () => {
           <MaterialCommunityIcons name="bell-outline" size={48} color={colors.primary} />
         </View>
         <Text style={styles.emptyTitle}>Stay Updated with YegnaBet</Text>
+        <Text style={styles.emptyTitle}>Stay Updated with Betkiray</Text>
         <Text style={styles.emptySubtitle}>
           Sign in to receive instant notifications about room approvals, viewing request updates, and direct messages.
         </Text>

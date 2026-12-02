@@ -232,6 +232,7 @@ const RoomsScreen: React.FC = () => {
           </View>
           <View>
             <Text style={styles.brandTitle}>YegnaBet</Text>
+            <Text style={styles.brandTitle}>Betkiray</Text>
             <View style={styles.locationBadge}>
               <MaterialCommunityIcons name="map-marker" size={11} color={colors.primary} />
               <Text style={styles.locationText}>Addis Ababa, Ethiopia</Text>

@@ -131,7 +131,7 @@ const RoomDetailScreen: React.FC = () => {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Check out ${room.title} on YegnaBet! ${Number(room.price).toLocaleString()} ETB/mo in ${room.area}, ${room.city}`,
+        message: `Check out ${room.title} on Betkiray! ${Number(room.price).toLocaleString()} ETB/mo in ${room.area}, ${room.city}`,
       });
     } catch {
       Alert.alert("Share failed");
@@ -232,7 +232,7 @@ const RoomDetailScreen: React.FC = () => {
                 <Text style={styles.ownerName}>{room.ownerName ?? "Verified Landlord"}</Text>
                 <VerifiedBadge type="owner" small />
               </View>
-              <Text style={styles.ownerMeta}>Active Landlord on YegnaBet</Text>
+              <Text style={styles.ownerMeta}>Active Landlord on Betkiray</Text>
 
               {room.ownerPhone && (
                 <TouchableOpacity onPress={handleCall} style={styles.contactRow}>

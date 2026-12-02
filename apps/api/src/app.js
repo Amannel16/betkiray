@@ -27,11 +27,17 @@ function createApp() {
         crossOriginResourcePolicy: { policy: "cross-origin" },
     }));
     // CORS Configuration
-    const allowedOrigins = env_js_1.env.CORS_ORIGIN.split(",").map((s) => s.trim());
+    const allowedOrigins = env_js_1.env.CORS_ORIGIN.split(",").map((s) => s.trim()).filter(Boolean);
+    if (env_js_1.env.SITE_URL && !allowedOrigins.includes(env_js_1.env.SITE_URL)) {
+        allowedOrigins.push(env_js_1.env.SITE_URL);
+    }
     app.use((0, cors_1.default)({
         origin: (origin, callback) => {
-            // Allow mobile apps, curl, server-to-server (no origin) or allowed domains
-            if (!origin || allowedOrigins.includes(origin) || env_js_1.env.NODE_ENV !== "production") {
+            // Allow mobile apps, curl, server-to-server (no origin), wildcard "*", or allowed domains
+            if (!origin ||
+                allowedOrigins.includes("*") ||
+                allowedOrigins.includes(origin) ||
+                env_js_1.env.NODE_ENV !== "production") {
                 callback(null, true);
             }
             else {
@@ -57,6 +63,15 @@ function createApp() {
     app.use(express_1.default.json({ limit: "2mb" }));
     app.use(express_1.default.urlencoded({ extended: true, limit: "2mb" }));
     app.use((0, cookie_parser_1.default)());
+    // Root endpoint
+    app.get("/", (_req, res) => {
+        res.status(200).json({
+            status: "ok",
+            service: "Betkiray API",
+            version: "v1",
+            health: "/healthz",
+        });
+    });
     // Healthcheck endpoint
     app.get("/healthz", async (_req, res) => {
         try {

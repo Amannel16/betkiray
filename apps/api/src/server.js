@@ -23,11 +23,11 @@ server.on("error", (err) => {
 });
 server.listen(env_js_1.env.PORT, () => {
     console.log(`\n======================================================`);
-    console.log(`🚀 YegnaBet API server running on port ${env_js_1.env.PORT} in ${env_js_1.env.NODE_ENV} mode`);
+    console.log(`🚀 Betkiray API server running on port ${env_js_1.env.PORT} in ${env_js_1.env.NODE_ENV} mode`);
     console.log(`👉 Healthcheck: http://localhost:${env_js_1.env.PORT}/healthz`);
     console.log(`👉 API Base:    http://localhost:${env_js_1.env.PORT}/api/v1`);
     console.log(`======================================================\n`);
-    logger_js_1.logger.info(`YegnaBet API server running on port ${env_js_1.env.PORT} in ${env_js_1.env.NODE_ENV} mode`);
+    logger_js_1.logger.info(`Betkiray API server running on port ${env_js_1.env.PORT} in ${env_js_1.env.NODE_ENV} mode`);
     // Check database connectivity
     prisma_js_1.prisma.$connect()
         .then(() => {

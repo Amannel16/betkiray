@@ -26,7 +26,7 @@ export const SafetyGuidanceBanner: React.FC<{ compact?: boolean }> = ({ compact 
         </div>
         <div className="space-y-2">
           <h4 className="font-semibold text-sm sm:text-base text-foreground flex items-center gap-2">
-            {t("roommates.safety.title", "YegnaBet Roommate Safety & Trust Guidelines")}
+            {t("roommates.safety.title", "Betkiray Roommate Safety & Trust Guidelines")}
           </h4>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
             {t(

@@ -58,7 +58,7 @@ export default {
         "seeking": "Seeking Roommate"
     },
     "hero": {
-        "tagline": "YegnaBet Roommate Finder & Rent Sharing",
+        "tagline": "Betkiray Roommate Finder & Rent Sharing",
         "title": "Find Your Ideal Roommate & Split Rent Fairly in Ethiopia",
         "subtitle": "Whether you have a spare bedroom or need a place to stay, connect with verified students and professionals in Addis Ababa and beyond. Cut your living costs with fair, transparent rent sharing.",
         "browseBtn": "Browse Roommate Listings",
@@ -119,7 +119,7 @@ export default {
     "safety": {
         "tipTitle": "Safety Tip:",
         "compactTip": "Always visit properties in daylight and never wire upfront deposits before signing a written agreement.",
-        "title": "YegnaBet Roommate Safety & Trust Guidelines",
+        "title": "Betkiray Roommate Safety & Trust Guidelines",
         "description": "Finding a roommate is exciting, but safety always comes first. Protect yourself and your belongings with these golden rules:",
         "rule1": "Meet in a public café before deciding to move in together.",
         "rule2": "Inspect the room & verify water/power utilities in person.",
@@ -298,7 +298,7 @@ export default {
     },
     "howItWorks": {
         "tagline": "Simple & Transparent",
-        "title": "How Rent-Sharing Works on YegnaBet",
+        "title": "How Rent-Sharing Works on Betkiray",
         "subtitle": "Designed specifically for Ethiopian tenants, university students, and working professionals.",
         "step1Title": "Explore or Publish",
         "step1Desc": "Post a room you want to share with someone, or create a profile seeking roommates in your desired subcity with your budget.",
@@ -352,7 +352,7 @@ export default {
     },
     "report": {
         "title": "Report Listing",
-        "subtitle": "Help us keep the YegnaBet community safe and scam-free.",
+        "subtitle": "Help us keep the Betkiray community safe and scam-free.",
         "reason": "Reason",
         "reasonMisleading": "Misleading information / Fake listing",
         "reasonScam": "Scam / Asking for money upfront",

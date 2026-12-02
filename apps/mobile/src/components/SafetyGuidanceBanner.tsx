@@ -24,7 +24,7 @@ export const SafetyGuidanceBanner: React.FC<{ compact?: boolean }> = ({ compact 
     <View style={styles.banner}>
       <View style={styles.header}>
         <MaterialCommunityIcons name="shield-check" size={22} color={colors.primary} />
-        <Text style={styles.title}>{t("roommates.safety.title", "YegnaBet Roommate Safety Guidelines")}</Text>
+        <Text style={styles.title}>{t("roommates.safety.title", "Betkiray Roommate Safety Guidelines")}</Text>
       </View>
 
       <Text style={styles.body}>

@@ -1,7 +1,7 @@
-# YegnaBet (የኛ ቤት)
+# Betkiray (ቤትኪራይ)
 
-> **Ethiopian Room-Rental & Accommodation Marketplace**  
-> Direct connections between landlords and renters across Ethiopia with multi-lingual support, real-time messaging, viewing tour scheduling, automated Telegram channel broadcasting, and integrated payment gateways.
+> **Ethiopian Room-Rental, Accommodation & Roommate Marketplace**  
+> Direct connections between landlords, renters, and roommates across Ethiopia with multi-lingual support, real-time messaging, viewing tour scheduling, automated Telegram channel broadcasting, and integrated payment gateways.
 
 [![CI](https://github.com/yegnabet/yegnabet/actions/workflows/ci.yml/badge.svg)](https://github.com/yegnabet/yegnabet/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)

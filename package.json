@@ -2,7 +2,7 @@
   "name": "yegnabet-monorepo",
   "version": "1.0.0",
   "private": true,
-  "description": "YegnaBet Ethiopian room-rental marketplace monorepo",
+  "description": "Betkiray Ethiopian room-rental and roommate marketplace monorepo",
   "workspaces": [
     "apps/*",
     "packages/*"

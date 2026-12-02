@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "dev:api": "node --watch src/server.js",
-    "build": "prisma generate",
+    "build": "npm --prefix ../.. run build:shared && npx prisma generate",
     "start": "node src/server.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
@@ -16,6 +16,9 @@
     "migrate:supabase": "node scripts/migrateFromSupabase.js",
     "test": "node --test tests/**/*.test.js",
     "test:watch": "node --test --watch tests/**/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.726.0",

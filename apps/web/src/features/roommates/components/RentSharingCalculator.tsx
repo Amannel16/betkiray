@@ -47,7 +47,7 @@ export const RentSharingCalculator: React.FC<RentSharingCalculatorProps> = ({
     roommatesCount > 1 ? Math.round((totalRent - masterRentShare) / (roommatesCount - 1)) : masterRentShare;
 
   const handleCopyBreakdown = () => {
-    const text = `🏠 YegnaBet Rent-Sharing Breakdown:
+    const text = `🏠 Betkiray Rent-Sharing Breakdown:
 • Total Monthly Rent: ${totalRent.toLocaleString()} ETB
 • Roommates: ${roommatesCount}
 • Monthly Share: ~${equalRentPerPerson.toLocaleString()} ETB / person

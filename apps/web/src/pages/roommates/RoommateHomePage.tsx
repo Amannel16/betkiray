@@ -40,7 +40,7 @@ const RoommateHomePage: React.FC = () => {
           <div className="container mx-auto px-4 sm:px-6 max-w-6xl relative z-10 text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold">
               <Users className="w-4 h-4" />
-              <span>{t("roommates.hero.tagline", "YegnaBet Roommate Finder & Rent Sharing")}</span>
+              <span>{t("roommates.hero.tagline", "Betkiray Roommate Finder & Rent Sharing")}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-foreground tracking-tight max-w-4xl mx-auto leading-tight">
@@ -153,7 +153,7 @@ const RoommateHomePage: React.FC = () => {
                 {t("roommates.howItWorks.tagline", "Simple & Transparent")}
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground mt-1">
-                {t("roommates.howItWorks.title", "How Rent-Sharing Works on YegnaBet")}
+                {t("roommates.howItWorks.title", "How Rent-Sharing Works on Betkiray")}
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground mt-2">
                 {t("roommates.howItWorks.subtitle", "Designed specifically for Ethiopian tenants, university students, and working professionals.")}

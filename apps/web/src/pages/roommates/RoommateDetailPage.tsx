@@ -647,7 +647,7 @@ const RoommateDetailPage: React.FC = () => {
           <DialogHeader>
             <DialogTitle>{t("roommates.report.title", "Report Listing")}</DialogTitle>
             <DialogDescription className="text-xs">
-              {t("roommates.report.subtitle", "Help us keep the YegnaBet community safe and scam-free.")}
+              {t("roommates.report.subtitle", "Help us keep the Betkiray community safe and scam-free.")}
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleReportSubmit} className="space-y-3 pt-2">

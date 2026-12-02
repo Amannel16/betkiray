@@ -86,7 +86,7 @@ const RoomDetail = () => {
     const url = window.location.href;
     const shareData = {
       title: room?.title ?? "Room listing",
-      text: room?.shortDescription ?? "Check out this room on YegnaBet",
+      text: room?.shortDescription ?? "Check out this room on Betkiray",
       url,
     };
     try {

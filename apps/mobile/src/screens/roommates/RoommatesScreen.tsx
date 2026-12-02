@@ -9,8 +9,10 @@ import {
   ActivityIndicator,
   RefreshControl,
   TextInput,
+  Platform,
+  StatusBar,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -31,6 +33,7 @@ export const RoommatesScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const insets = useSafeAreaInsets();
 
   const [selectedType, setSelectedType] = useState<RoommateListingType>(
     RoommateListingType.OFFERING_SHARED_ROOM
@@ -190,10 +193,15 @@ export const RoommatesScreen: React.FC = () => {
     );
   };
 
+  const topPadding = Math.max(
+    insets.top,
+    Platform.OS === "android" ? (StatusBar.currentHeight ?? 24) : 0
+  );
+
   return (
     <View style={styles.container}>
       {/* Top Header with Safe Area Protection */}
-      <SafeAreaView edges={["top"]} style={styles.headerSafeArea}>
+      <View style={[styles.headerSafeArea, { paddingTop: topPadding }]}>
         {/* Search & Actions Bar */}
         <View style={styles.searchBarContainer}>
           <View style={styles.searchBox}>
@@ -284,7 +292,7 @@ export const RoommatesScreen: React.FC = () => {
             </Text>
           </TouchableOpacity>
         </View>
-      </SafeAreaView>
+      </View>
 
       {/* Safety Banner */}
       <View style={{ paddingHorizontal: 12, paddingTop: 8 }}>

@@ -68,7 +68,7 @@ export const RoommateDetailScreen: React.FC = () => {
     if (!listing) return;
     try {
       await Share.share({
-        message: `Check out this roommate listing on YegnaBet: ${listing.title} in ${listing.city}!`,
+        message: `Check out this roommate listing on Betkiray: ${listing.title} in ${listing.city}!`,
       });
     } catch {
       // ignore
@@ -130,7 +130,7 @@ export const RoommateDetailScreen: React.FC = () => {
         reason: reportReason,
         details: reportDetails,
       });
-      Alert.alert("Report Received", "Thank you for helping keep YegnaBet safe.");
+      Alert.alert("Report Received", "Thank you for helping keep Betkiray safe.");
       setReportModalVisible(false);
     } catch {
       Alert.alert("Error", "Failed to submit report");
@@ -431,7 +431,7 @@ export const RoommateDetailScreen: React.FC = () => {
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>{t("roommates.report.title", "Report Roommate Listing")}</Text>
             <Text style={styles.modalSubtitle}>
-              {t("roommates.report.subtitle", "Help us keep the YegnaBet community safe and scam-free.")}
+              {t("roommates.report.subtitle", "Help us keep the Betkiray community safe and scam-free.")}
             </Text>
 
             <TextInput

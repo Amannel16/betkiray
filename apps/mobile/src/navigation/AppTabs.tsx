@@ -81,6 +81,7 @@ const AdminStack = () => (
     screenOptions={({ route }) => ({
       ...headerStyle,
       tabBarShowLabel: false,
+      tabBarLabel: () => null,
       tabBarActiveTintColor: colors.primary,
       tabBarInactiveTintColor: colors.muted,
       tabBarStyle: {
@@ -122,6 +123,7 @@ const AppTabs: React.FC = () => {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarShowLabel: false,
+        tabBarLabel: () => null,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
@@ -185,7 +187,7 @@ const RootNavigator = () => {
         options={{
           presentation: "modal",
           headerShown: true,
-          title: "Sign In to YegnaBet",
+          title: "Sign In to Betkiray",
           headerStyle: { backgroundColor: colors.primary },
           headerTintColor: "#fff",
           headerTitleStyle: { fontWeight: "700" },

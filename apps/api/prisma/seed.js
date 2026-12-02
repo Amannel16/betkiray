@@ -131,17 +131,17 @@ const SAMPLE_ROOMS = [
     }
 ];
 async function main() {
-    console.log("🌱 Starting YegnaBet database seed...");
+    console.log("🌱 Starting Betkiray database seed...");
     // Hash sample passwords using Argon2id
     const adminPasswordHash = await argon2.hash("AdminPass123!", { type: argon2.argon2id });
     const ownerPasswordHash = await argon2.hash("OwnerPass123!", { type: argon2.argon2id });
     const renterPasswordHash = await argon2.hash("RenterPass123!", { type: argon2.argon2id });
     // 1. Seed Admin User
     const admin = await prisma.user.upsert({
-        where: { email: "admin@yegnabet.com" },
+        where: { email: "admin@betkiray.com" },
         update: {},
         create: {
-            email: "admin@yegnabet.com",
+            email: "admin@betkiray.com",
             passwordHash: adminPasswordHash,
             name: "Platform Administrator",
             phone: "+251911000001",
@@ -159,10 +159,10 @@ async function main() {
     console.log(`✅ Admin created: ${admin.email}`);
     // 2. Seed Approved Owner User
     const owner = await prisma.user.upsert({
-        where: { email: "owner@yegnabet.com" },
+        where: { email: "owner@betkiray.com" },
         update: {},
         create: {
-            email: "owner@yegnabet.com",
+            email: "owner@betkiray.com",
             passwordHash: ownerPasswordHash,
             name: "Dawit Haile",
             phone: "+251911223344",
@@ -180,10 +180,10 @@ async function main() {
     console.log(`✅ Owner created: ${owner.email}`);
     // 3. Seed Approved Renter User
     const renter = await prisma.user.upsert({
-        where: { email: "renter@yegnabet.com" },
+        where: { email: "renter@betkiray.com" },
         update: {},
         create: {
-            email: "renter@yegnabet.com",
+            email: "renter@betkiray.com",
             passwordHash: renterPasswordHash,
             name: "Sara Bekele",
             phone: "+251922334455",
@@ -202,10 +202,10 @@ async function main() {
     console.log(`✅ Renter created: ${renter.email}`);
     // 4. Seed Pending Owner User (to test admin approval workflow)
     const pendingOwner = await prisma.user.upsert({
-        where: { email: "pending.owner@yegnabet.com" },
+        where: { email: "pending.owner@betkiray.com" },
         update: {},
         create: {
-            email: "pending.owner@yegnabet.com",
+            email: "pending.owner@betkiray.com",
             passwordHash: ownerPasswordHash,
             name: "Tewodros Kassahun",
             phone: "+251933445566",

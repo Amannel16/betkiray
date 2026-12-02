@@ -93,7 +93,7 @@ async function exportAllFromSupabase(supabaseUrl, apiKey) {
  * Core Migration Engine: Transforms and imports Supabase dump into PostgreSQL via Prisma
  */
 async function migrateData(dump, prisma, options = {}) {
-    const { dryRun = false, verbose = false, skipResets = false, appUrl = "https://yegnabet.com" } = options;
+    const { dryRun = false, verbose = false, skipResets = false, appUrl = "https://betkiray.com" } = options;
     const summary = {
         profiles: { extracted: dump.profiles?.length ?? 0, imported: 0, skipped: 0 },
         roles: { extracted: dump.user_roles?.length ?? 0, imported: 0, skipped: 0 },
@@ -120,8 +120,8 @@ async function migrateData(dump, prisma, options = {}) {
                 summary.profiles.skipped++;
                 continue;
             }
-            const email = (p.email ?? p.email_address ?? `${id}@migrated.yegnabet.local`).toLowerCase().trim();
-            const name = p.name ?? p.full_name ?? p.display_name ?? "YegnaBet User";
+            const email = (p.email ?? p.email_address ?? `${id}@migrated.betkiray.local`).toLowerCase().trim();
+            const name = p.name ?? p.full_name ?? p.display_name ?? "Betkiray User";
             const phone = p.phone ?? p.phone_number ?? null;
             const avatarUrl = p.avatar_url ?? null;
             const statusRaw = String(p.status ?? "pending").toLowerCase();
@@ -658,7 +658,7 @@ async function main() {
             dryRun,
             verbose,
             skipResets,
-            appUrl: process.env.APP_URL || "https://yegnabet.com",
+            appUrl: process.env.APP_URL || "https://betkiray.com",
         });
         console.log("\n=================================================");
         console.log("               MIGRATION SUMMARY                 ");

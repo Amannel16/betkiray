@@ -28,7 +28,7 @@ export default {
         "seeking": "Jaala Hasano"
     },
     "hero": {
-        "tagline": "YegnaBet Qaaru Jaala Hasanna Kire Birranqo",
+        "tagline": "Betkiray Qaaru Jaala Hasanna Kire Birranqo",
         "title": "Taashsho Qaaru Jaala Afidhe & Kire Qooddate",
         "subtitle": "Minekkirate karshe qaara aani woy kire qooddanno mancho afidhe. Bortete rossannotenna manna ledo xawa.",
         "browseBtn": "Qaaru Jaallate Taje Hasaawi",
@@ -89,7 +89,7 @@ export default {
     "safety": {
         "tipTitle": "Nageenyu Amaale:",
         "compactTip": "Barru ifanni mine lai, borrotenni sumuu yaa hoongiro woxxe eessitooti.",
-        "title": "YegnaBet Qaaru Jaalu Nageenyu Danna",
+        "title": "Betkiray Qaaru Jaalu Nageenyu Danna",
         "description": "Qaaru jaala afi'ra hagiirsiissanno, kayinni nageenyu albaantenni no:",
         "rule1": "Mitteenni hee'rate albaanni bayichu aana gamba yee.",
         "rule2": "Qaara, waanna koraante ummokkinni lai.",
@@ -268,7 +268,7 @@ export default {
     },
     "howItWorks": {
         "tagline": "Sholladohanna Xawado",
-        "title": "YegnaBet aana mine kikkisate loosi hiitto loosanno",
+        "title": "Betkiray aana mine kikkisate loosi hiitto loosanno",
         "subtitle": "Itoophiyu kireessitannorira, yuniversti barattootiranna loosasinera qixxaaweho.",
         "step1Title": "Hasi woy Fushshi",
         "step1Desc": "Kikkisattore kifile maxxansi woy hasattori kifilenna baajetenna kifiilu jaala hasi.",
@@ -322,7 +322,7 @@ export default {
     },
     "report": {
         "title": "Maxxansa Gabaasi",
-        "subtitle": "YegnaBet manna salaameessa assate kaa'le.",
+        "subtitle": "Betkiray manna salaameessa assate kaa'le.",
         "reason": "Korkaattonna",
         "reasonMisleading": "Kaphphu mashakka / Kaphphu maxxansa",
         "reasonScam": "Kaphphaancho / Albinni kaffaltiinni hasi'ra",

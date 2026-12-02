@@ -96,7 +96,7 @@ const paymentService_js_1 = require("../src/services/payment/paymentService.js")
             strict_1.default.equal(sendResult.success, true);
             strict_1.default.equal(sendResult.phone, normalized);
             strict_1.default.equal(mockSms.sentMessages.length, 1);
-            strict_1.default.ok(mockSms.sentMessages[0].message.includes("YegnaBet verification code"));
+            strict_1.default.ok(mockSms.sentMessages[0].message.includes("Betkiray verification code"));
             // Extract generated OTP from message
             const match = mockSms.sentMessages[0].message.match(/\b\d{6}\b/);
             strict_1.default.ok(match, "Message must contain 6-digit code");
@@ -219,7 +219,7 @@ const paymentService_js_1 = require("../src/services/payment/paymentService.js")
             });
             strict_1.default.equal(checkout.amount, 7 * 50); // 350 ETB
             strict_1.default.equal(checkout.currency, "ETB");
-            strict_1.default.ok(checkout.checkoutUrl.includes("checkout.yegnabet.com"));
+            strict_1.default.ok(checkout.checkoutUrl.includes("checkout.betkiray.com"));
             strict_1.default.equal(paymentRecord.status, "pending");
             // 2. Process Gateway Webhook
             const webhookPayload = {

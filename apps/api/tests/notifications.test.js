@@ -19,7 +19,7 @@ const notificationRepository_js_1 = require("../src/repositories/notificationRep
                     {
                         id: "notif-1",
                         type: "welcome",
-                        title: "Welcome to YegnaBet",
+                        title: "Welcome to Betkiray",
                         message: "Glad to have you!",
                         link: "/rooms",
                         isRead: false,
@@ -32,7 +32,7 @@ const notificationRepository_js_1 = require("../src/repositories/notificationRep
             const result = await notificationService.getNotifications("user-1", {});
             node_assert_1.default.strictEqual(result.notifications.length, 1);
             node_assert_1.default.strictEqual(result.unreadCount, 1);
-            node_assert_1.default.strictEqual(result.notifications[0].title, "Welcome to YegnaBet");
+            node_assert_1.default.strictEqual(result.notifications[0].title, "Welcome to Betkiray");
             node_assert_1.default.strictEqual(result.notifications[0].isRead, false);
         });
     });

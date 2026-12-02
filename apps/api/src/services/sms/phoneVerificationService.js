@@ -58,7 +58,7 @@ class PhoneVerificationService {
                 createdAt: new Date(),
             },
         });
-        const smsMessage = `Your YegnaBet verification code is ${otp}. Valid for 10 minutes. Do not share this code.`;
+        const smsMessage = `Your Betkiray verification code is ${otp}. Valid for 10 minutes. Do not share this code.`;
         await (0, smsProvider_js_1.getSmsProvider)().sendSms(phone, smsMessage);
         return {
             success: true,

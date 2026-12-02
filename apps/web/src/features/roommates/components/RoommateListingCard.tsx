@@ -77,7 +77,7 @@ export const RoommateListingCard: React.FC<RoommateListingCardProps> = ({
     if (navigator.share) {
       navigator.share({
         title: listing.title,
-        text: `Check out this roommate listing on YegnaBet: ${listing.title}`,
+        text: `Check out this roommate listing on Betkiray: ${listing.title}`,
         url: shareUrl,
       }).catch(() => {});
     } else {

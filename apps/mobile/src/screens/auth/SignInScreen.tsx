@@ -27,7 +27,7 @@ const SignInScreen: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
           <View style={styles.logoBadge}>
             <Image source={logoAsset} style={{ width: 52, height: 52 }} resizeMode="contain" />
           </View>
-          <Text style={styles.title}>YegnaBet</Text>
+          <Text style={styles.title}>Betkiray</Text>
           <Text style={styles.subtitle}>Find your next home in Ethiopia</Text>
         </View>
 

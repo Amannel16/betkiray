@@ -2,10 +2,13 @@
   "expo": {
     "name": "YegnaBet",
     "slug": "yegnabet-mobile",
+    "name": "Betkiray",
+    "slug": "betkiray",
     "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/logo.png",
     "scheme": "yegnabet",
+    "scheme": "betkiray",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/logo.png",
@@ -16,12 +19,15 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.yegnabet.app",
+      "bundleIdentifier": "com.betkiray.app",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Allow YegnaBet to access your photos to attach images to your room listings."
+        "NSPhotoLibraryUsageDescription": "Allow Betkiray to access your photos to attach images to your room listings."
       }
     },
     "android": {
       "package": "com.yegnabet.app",
+      "package": "com.betkiray.app",
       "permissions": [
         "READ_EXTERNAL_STORAGE",
         "READ_MEDIA_IMAGES"
@@ -32,6 +38,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Allow YegnaBet to access your photos to attach images to your room listings."
+          "photosPermission": "Allow Betkiray to access your photos to attach images to your room listings."
         }
       ],
       "expo-secure-store",

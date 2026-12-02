@@ -14,7 +14,7 @@ import { initI18n } from "./src/i18n";
 const queryClient = new QueryClient();
 
 const linking: LinkingOptions<any> = {
-  prefixes: ["yegnabet://", "https://yegnabet.com"],
+  prefixes: ["betkiray://", "https://betkiray.com", "yegnabet://", "https://yegnabet.com"],
   config: {
     screens: {
       MainTabs: {
@@ -45,7 +45,7 @@ const SplashView: React.FC = () => (
       <Image source={logoAsset} style={{ width: 64, height: 64 }} resizeMode="contain" />
     </View>
     <View style={{ alignItems: "center", gap: 2 }}>
-      <Text style={{ fontSize: 28, fontWeight: "800", color: colors.primary }}>YegnaBet</Text>
+      <Text style={{ fontSize: 28, fontWeight: "800", color: colors.primary }}>Betkiray</Text>
       <Text style={{ fontSize: 13, color: colors.muted, fontWeight: "600" }}>Ethiopia Rental Marketplace</Text>
     </View>
     <ActivityIndicator color={colors.primary} size="large" style={{ marginTop: 12 }} />

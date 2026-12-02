@@ -42,7 +42,7 @@ export const ReportModal: React.FC<Props> = ({ visible, onClose, room }) => {
       });
       Alert.alert(
         "Report Submitted",
-        "Thank you for keeping YegnaBet safe. Our moderation team will investigate this property listing.",
+        "Thank you for keeping Betkiray safe. Our moderation team will investigate this property listing.",
         [{ text: "OK", onPress: onClose }]
       );
     } catch (e: any) {

@@ -8,7 +8,7 @@ import om from "./om";
 import ti from "./ti";
 import sid from "./sid";
 
-const STORAGE_KEY = "yegnabet.lang";
+const STORAGE_KEY = "betkiray.lang";
 
 export async function initI18n() {
   const stored = (await AsyncStorage.getItem(STORAGE_KEY)) ?? "en";

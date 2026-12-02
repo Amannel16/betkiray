@@ -28,7 +28,7 @@ export default {
         "seeking": "Hiriyaa Barbaadaa"
     },
     "hero": {
-        "tagline": "Hiriyaa Kutaa YegnaBet fi Kiree Waloo",
+        "tagline": "Hiriyaa Kutaa Betkiray fi Kiree Waloo",
         "title": "Hiriyaa Kutaa Keessan Argadhaa & Kiree Qooddadhaa",
         "subtitle": "Kutaa dabalataa qabaattanis ta'ee bakka jireenyaa barbaaddan, barattootaa fi ogeessota mirkanaa'an waliin walqunnamaa.",
         "browseBtn": "Tarreeffamoota Hiriyaa Kutaa Sakatta'aa",
@@ -89,7 +89,7 @@ export default {
     "safety": {
         "tipTitle": "Gorsa Nageenyaa:",
         "compactTip": "Yeroo hundaa ifa guyyaatti manneen daawwadhaa, walii galtee barreeffamaa malee qarshii hin kaffalinaa.",
-        "title": "Qajeelfama Nageenyaa Hiriyaa Kutaa YegnaBet",
+        "title": "Qajeelfama Nageenyaa Hiriyaa Kutaa Betkiray",
         "description": "Hiriyaa kutaa argachuun kan nama gammachiisu ta'us, nageenyi yeroo hundaa dursi kennamaaf:",
         "rule1": "Waliin jiraachuuf murteessuu dura bakka ummataatti walargaa.",
         "rule2": "Kutaa fi tajaajiloota bishaanii/humnaa ofumaan mirkaneeffadhaa.",
@@ -268,7 +268,7 @@ export default {
     },
     "howItWorks": {
         "tagline": "Salphaa fi Ifa",
-        "title": "YegnaBet irratti kireeffannaa waliinii akkamitti hojjeta",
+        "title": "Betkiray irratti kireeffannaa waliinii akkamitti hojjeta",
         "subtitle": "Kireeffattoota, barattoota yunivarsiitii fi hojjettoota Itoophiyaaf qophaa'e.",
         "step1Title": "Barbaadi ykn Baasi",
         "step1Desc": "Kutaa qooddattu maxxansi ykn kutaalee fi baajata barbaadduun hiriyaa kutaa barbaadi.",
@@ -322,7 +322,7 @@ export default {
     },
     "report": {
         "title": "Maxxansa Gabaasi",
-        "subtitle": "Hawaasa YegnaBet nagaa qabeessa taasisuuf nu gargaaraa.",
+        "subtitle": "Hawaasa Betkiray nagaa qabeessa taasisuuf nu gargaaraa.",
         "reason": "Sababa",
         "reasonMisleading": "Oodeeffannoo sobaa / Maxxansa fakkeessaa",
         "reasonScam": "Hattummaa / Kaffaltii duraa gaafachuu",

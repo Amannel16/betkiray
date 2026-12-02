@@ -5,19 +5,21 @@ const authService_js_1 = require("../services/authService.js");
 const env_js_1 = require("../config/env.js");
 const REFRESH_COOKIE_NAME = "yegnabet_refresh_token";
 const setRefreshCookie = (res, token) => {
+    const isProd = env_js_1.env.NODE_ENV === "production";
     res.cookie(REFRESH_COOKIE_NAME, token, {
         httpOnly: true,
-        secure: env_js_1.env.NODE_ENV === "production",
-        sameSite: "lax",
+        secure: isProd,
+        sameSite: isProd ? "none" : "lax",
         maxAge: env_js_1.env.JWT_REFRESH_EXPIRES_DAYS * 24 * 60 * 60 * 1000,
         path: "/api/v1/auth",
     });
 };
 const clearRefreshCookie = (res) => {
+    const isProd = env_js_1.env.NODE_ENV === "production";
     res.clearCookie(REFRESH_COOKIE_NAME, {
         httpOnly: true,
-        secure: env_js_1.env.NODE_ENV === "production",
-        sameSite: "lax",
+        secure: isProd,
+        sameSite: isProd ? "none" : "lax",
         path: "/api/v1/auth",
     });
 };

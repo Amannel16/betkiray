@@ -15,7 +15,7 @@ exports.prisma = globalThis.__prisma ??
             ]
             : [{ emit: "event", level: "error" }],
     });
-if (env_js_1.env.NODE_ENV === "development") {
+if (env_js_1.env.NODE_ENV !== "test") {
     globalThis.__prisma = exports.prisma;
 }
 // Log queries in debug mode if needed

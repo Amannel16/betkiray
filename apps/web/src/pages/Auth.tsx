@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Mail, Lock, User, Building, Users, ArrowRight, Loader2 } from "lucide-react";
-import yegnabetLogo from "@/assets/yegnabet-logo.png.asset.json";
+import { BrandLogo } from "@/components/common/BrandLogo";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -143,12 +143,9 @@ const Auth = () => {
       <main className="container py-12">
         <div className="max-w-md mx-auto">
           {/* Logo */}
-          <div className="text-center mb-8">
-            <Link to="/" className="inline-flex items-center gap-2">
-              <img src={yegnabetLogo.url} alt="YegnaBet" className="w-12 h-12 object-contain" />
-              <span className="font-display text-2xl font-bold text-foreground">
-                YegnaBet
-              </span>
+          <div className="flex justify-center mb-8">
+            <Link to="/">
+              <BrandLogo size="lg" showTagline />
             </Link>
           </div>
 

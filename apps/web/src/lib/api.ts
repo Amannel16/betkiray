@@ -1,7 +1,7 @@
 /**
- * YegnaBet Frontend HTTP Client
- * Replaces Supabase client with a type-safe REST API client featuring
- * single-flight auto-refresh on 401 and credentials inclusion.
+ * Betkiray Frontend HTTP Client
+ * Type-safe REST API client featuring single-flight auto-refresh on 401
+ * and credentials inclusion.
  */
 
 export interface ApiErrorResponse {
@@ -30,9 +30,9 @@ let accessToken: string | null = null;
 let refreshPromise: Promise<string | null> | null = null;
 let onAuthFailedCallback: (() => void) | null = null;
 
-// Initialize access token from localStorage if present
+// Initialize access token from localStorage if present (with backwards fallback)
 try {
-  accessToken = localStorage.getItem("yegnabet_access_token");
+  accessToken = localStorage.getItem("betkiray_access_token") || localStorage.getItem("yegnabet_access_token");
 } catch {
   // localStorage may be unavailable
 }
@@ -45,8 +45,10 @@ export function setAccessToken(token: string | null): void {
   accessToken = token;
   try {
     if (token) {
-      localStorage.setItem("yegnabet_access_token", token);
+      localStorage.setItem("betkiray_access_token", token);
+      localStorage.removeItem("yegnabet_access_token");
     } else {
+      localStorage.removeItem("betkiray_access_token");
       localStorage.removeItem("yegnabet_access_token");
     }
   } catch {

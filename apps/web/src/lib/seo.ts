@@ -10,8 +10,8 @@ export interface SeoProps {
 export function useSeo({ title, description, image, url }: SeoProps): void {
   useEffect(() => {
     // 1. Update Title
-    const baseTitle = "YegnaBet - Rooms & Shared Living in Ethiopia";
-    document.title = title ? `${title} | YegnaBet` : baseTitle;
+    const baseTitle = "Betkiray - Verified Rooms & Shared Living in Ethiopia";
+    document.title = title ? `${title} | Betkiray` : baseTitle;
 
     // Helper to set or create meta tag
     const setMetaTag = (selector: string, attrName: string, attrVal: string, content: string) => {
@@ -32,7 +32,7 @@ export function useSeo({ title, description, image, url }: SeoProps): void {
     }
 
     // 3. OpenGraph & Twitter Title
-    const ogTitle = title ? `${title} | YegnaBet` : baseTitle;
+    const ogTitle = title ? `${title} | Betkiray` : baseTitle;
     setMetaTag("meta[property='og:title']", "property", "og:title", ogTitle);
     setMetaTag("meta[name='twitter:title']", "name", "twitter:title", ogTitle);
 

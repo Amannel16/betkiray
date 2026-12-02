@@ -11,7 +11,7 @@ import { api } from "../../lib/api";
 import { useNavigation } from "@react-navigation/native";
 import AuthGate from "../auth/AuthGate";
 
-const WEB_URL = "https://yegnabet.com";
+const WEB_URL = "https://betkiray.com";
 
 const ProfileScreen: React.FC = () => {
   const { profile, role, user, signOut } = useAuth();
@@ -41,7 +41,7 @@ const ProfileScreen: React.FC = () => {
   const shareInvite = async () => {
     if (!referralCode) return;
     const link = `${WEB_URL}/auth?ref=${referralCode}`;
-    await Share.share({ message: `Find your next home in Ethiopia on YegnaBet! Use my referral code ${referralCode} or link: ${link}` });
+    await Share.share({ message: `Find your next home in Ethiopia on Betkiray! Use my referral code ${referralCode} or link: ${link}` });
   };
 
   if (!user) return <AuthGate />;

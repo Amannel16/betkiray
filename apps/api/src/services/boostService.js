@@ -100,7 +100,7 @@ class BoostService {
         const pendingCount = referrals.filter((r) => r.status === "pending").length;
         return {
             referralCode: user.referralCode,
-            referralLink: `https://yegnabet.com/register?ref=${user.referralCode}`,
+            referralLink: `https://betkiray.com/register?ref=${user.referralCode}`,
             stats: {
                 total: referrals.length,
                 converted: convertedCount,

@@ -14,7 +14,7 @@ class MockPaymentGateway {
     async initialize(params) {
         const transactionId = `mock_tx_${Date.now()}_${crypto_1.default.randomBytes(4).toString("hex")}`;
         return {
-            checkoutUrl: `https://checkout.yegnabet.com/mock-pay?tx=${transactionId}&amount=${params.amount}`,
+            checkoutUrl: `https://checkout.betkiray.com/mock-pay?tx=${transactionId}&amount=${params.amount}`,
             transactionId,
         };
     }
@@ -45,7 +45,7 @@ class ChapaGateway {
     async initialize(params) {
         const transactionId = `chapa_tx_${Date.now()}_${crypto_1.default.randomBytes(4).toString("hex")}`;
         const nameParts = params.userName.split(" ");
-        const firstName = nameParts[0] || "YegnaBet";
+        const firstName = nameParts[0] || "Betkiray";
         const lastName = nameParts.slice(1).join(" ") || "User";
         const body = {
             amount: String(params.amount),
@@ -54,10 +54,10 @@ class ChapaGateway {
             first_name: firstName,
             last_name: lastName,
             tx_ref: transactionId,
-            callback_url: params.callbackUrl || "https://api.yegnabet.com/api/v1/payments/webhook/chapa",
-            return_url: params.returnUrl || `https://yegnabet.com/rooms/${params.roomId}?boosted=true`,
+            callback_url: params.callbackUrl || "https://api.betkiray.com/api/v1/payments/webhook/chapa",
+            return_url: params.returnUrl || `https://betkiray.com/rooms/${params.roomId}?boosted=true`,
             customization: {
-                title: "YegnaBet Listing Boost",
+                title: "Betkiray Listing Boost",
                 description: `Boost listing for ${params.days} days`,
             },
             meta: {

@@ -46,7 +46,9 @@ const AppError_js_1 = require("../errors/AppError.js");
 const errorCodes_js_1 = require("../errors/errorCodes.js");
 let redisClient = null;
 let isRedisReady = false;
-if (env_js_1.env.NODE_ENV !== "test") {
+const shouldConnectRedis = env_js_1.env.NODE_ENV !== "test" &&
+    !(process.env.VERCEL && (!env_js_1.env.REDIS_URL || env_js_1.env.REDIS_URL.includes("localhost") || env_js_1.env.REDIS_URL.includes("127.0.0.1")));
+if (shouldConnectRedis) {
     try {
         redisClient = new ioredis_1.Redis(env_js_1.env.REDIS_URL, {
             maxRetriesPerRequest: 1,

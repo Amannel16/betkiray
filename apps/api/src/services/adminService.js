@@ -120,7 +120,7 @@ class AdminService {
                         userId,
                         type: "welcome",
                         title: "Account Approved! 🎉",
-                        message: "Your YegnaBet account has been approved. You now have full access to listings and features.",
+                        message: "Your Betkiray account has been approved. You now have full access to listings and features.",
                         link: "/rooms",
                     },
                 });
@@ -193,7 +193,7 @@ class AdminService {
             (0, socket_js_1.sendToUser)(userId, "notification:new", {
                 type: "welcome",
                 title: "Account Approved! 🎉",
-                message: "Your YegnaBet account has been approved.",
+                message: "Your Betkiray account has been approved.",
             });
         }
         return updatedUser;

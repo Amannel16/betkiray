@@ -42,7 +42,7 @@ class UserRepository {
                     notifications: {
                         create: {
                             type: "welcome",
-                            title: "Welcome to YegnaBet!",
+                            title: "Welcome to Betkiray!",
                             message: "Thanks for joining. Your account is currently pending administrator approval.",
                             link: "/",
                         },

@@ -2,9 +2,6 @@
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.app = void 0;
-exports.createApp = createApp;
 const express_1 = __importDefault(require("express"));
 const cors_1 = __importDefault(require("cors"));
 const helmet_1 = __importDefault(require("helmet"));
@@ -76,7 +73,7 @@ function createApp() {
     app.get("/healthz", async (_req, res) => {
         try {
             // Check database connection
-            await prisma_js_1.prisma.$queryRaw `SELECT 1`;
+            await prisma_js_1.prisma.$queryRaw`SELECT 1`;
             res.status(200).json({
                 status: "ok",
                 uptime: process.uptime(),
@@ -102,4 +99,8 @@ function createApp() {
     app.use(errorHandler_js_1.errorHandler);
     return app;
 }
-exports.app = createApp();
+const app = createApp();
+app.app = app;
+app.createApp = createApp;
+app.default = app;
+module.exports = app;

@@ -2,8 +2,10 @@ import * as SecureStore from "expo-secure-store";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 
-const ACCESS_TOKEN_KEY = "yegnabet_access_token";
-const REFRESH_TOKEN_KEY = "yegnabet_refresh_token";
+const ACCESS_TOKEN_KEY = "betkiray_access_token";
+const REFRESH_TOKEN_KEY = "betkiray_refresh_token";
+const LEGACY_ACCESS_TOKEN_KEY = "yegnabet_access_token";
+const LEGACY_REFRESH_TOKEN_KEY = "yegnabet_refresh_token";
 
 const getBaseUrl = (): string => {
   const extra = (Constants.expoConfig?.extra ?? {}) as { apiUrl?: string };
@@ -51,7 +53,9 @@ export const tokenStorage = {
   async getAccessToken(): Promise<string | null> {
     if (cachedAccessToken) return cachedAccessToken;
     try {
-      cachedAccessToken = await SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
+      cachedAccessToken =
+        (await SecureStore.getItemAsync(ACCESS_TOKEN_KEY)) ||
+        (await SecureStore.getItemAsync(LEGACY_ACCESS_TOKEN_KEY));
       return cachedAccessToken;
     } catch {
       return null;
@@ -60,7 +64,10 @@ export const tokenStorage = {
 
   async getRefreshToken(): Promise<string | null> {
     try {
-      return await SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
+      return (
+        (await SecureStore.getItemAsync(REFRESH_TOKEN_KEY)) ||
+        (await SecureStore.getItemAsync(LEGACY_REFRESH_TOKEN_KEY))
+      );
     } catch {
       return null;
     }
@@ -70,8 +77,10 @@ export const tokenStorage = {
     cachedAccessToken = tokens.accessToken;
     try {
       await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
+      await SecureStore.deleteItemAsync(LEGACY_ACCESS_TOKEN_KEY).catch(() => {});
       if (tokens.refreshToken) {
         await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
+        await SecureStore.deleteItemAsync(LEGACY_REFRESH_TOKEN_KEY).catch(() => {});
       }
     } catch (err) {
       console.warn("Failed to save tokens to SecureStore:", err);
@@ -83,6 +92,8 @@ export const tokenStorage = {
     try {
       await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY);
       await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY);
+      await SecureStore.deleteItemAsync(LEGACY_ACCESS_TOKEN_KEY).catch(() => {});
+      await SecureStore.deleteItemAsync(LEGACY_REFRESH_TOKEN_KEY).catch(() => {});
     } catch (err) {
       console.warn("Failed to clear tokens from SecureStore:", err);
     }

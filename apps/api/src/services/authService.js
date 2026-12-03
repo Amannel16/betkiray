@@ -149,6 +149,9 @@ class AuthService {
         };
     }
     async refreshToken(rawRefreshToken) {
+        if (!rawRefreshToken || typeof rawRefreshToken !== "string") {
+            throw AppError_js_1.AppError.unauthorized(errorCodes_js_1.ErrorCodes.AUTH_INVALID_TOKEN, "Invalid refresh token.");
+        }
         const storedToken = await tokenRepository_js_1.tokenRepository.findRefreshToken(rawRefreshToken);
         if (!storedToken) {
             throw AppError_js_1.AppError.unauthorized(errorCodes_js_1.ErrorCodes.AUTH_INVALID_TOKEN, "Invalid refresh token.");

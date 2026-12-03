@@ -188,5 +188,14 @@ const argon2 = __importStar(require("argon2"));
             // Must have revoked all tokens in that family
             node_assert_1.default.strictEqual(revokedFamily, "compromised-family-99");
         });
+        (0, node_test_1.it)("should throw unauthorized AppError when refresh token is missing", async () => {
+            await node_assert_1.default.rejects(async () => {
+                await authService.refreshToken(undefined);
+            }, {
+                name: "AppError",
+                statusCode: 401,
+                message: /invalid refresh token/i,
+            });
+        });
     });
 });

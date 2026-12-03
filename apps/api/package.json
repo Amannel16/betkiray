@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "dev:api": "node --watch src/server.js",
-    "build": "npm --prefix ../.. run build:shared && npx prisma generate",
+    "build": "npm --prefix ../.. run build:shared && npx prisma generate && node -e \"if(process.env.VERCEL && process.env.DATABASE_URL && !process.env.DATABASE_URL.includes('localhost')){try{require('child_process').execSync('npx prisma db push --skip-generate',{stdio:'inherit'})}catch(e){console.warn('Warning: prisma db push failed:', e.message)}}\"",
     "start": "node src/server.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",

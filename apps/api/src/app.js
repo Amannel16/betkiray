@@ -72,10 +72,22 @@ function createApp() {
     // Healthcheck endpoint
     app.get("/healthz", async (_req, res) => {
         try {
-            // Check database connection
+            // Check database connection & schema readiness
             await prisma_js_1.prisma.$queryRaw`SELECT 1`;
-            res.status(200).json({
-                status: "ok",
+            let schema = "ready";
+            let schemaError = undefined;
+            try {
+                await prisma_js_1.prisma.room.count();
+            }
+            catch (schemaErr) {
+                schema = "missing_or_outdated";
+                schemaError = schemaErr?.code || String(schemaErr);
+            }
+            res.status(schema === "ready" ? 200 : 503).json({
+                status: schema === "ready" ? "ok" : "degraded",
+                database: "connected",
+                schema,
+                ...(schemaError ? { schemaError } : {}),
                 uptime: process.uptime(),
                 timestamp: new Date().toISOString(),
                 environment: env_js_1.env.NODE_ENV,

@@ -81,7 +81,7 @@ async function refreshToken(): Promise<string | null> {
       }
 
       const data = await response.json();
-      const newToken = data.accessToken;
+      const newToken = data?.data?.accessToken || data?.accessToken || null;
       setAccessToken(newToken);
       return newToken;
     } catch (err) {

@@ -100,19 +100,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         // Try refreshing using cookie
         try {
           const res = await api.post("/auth/refresh", {});
-          if (res?.accessToken) {
-            setAccessToken(res.accessToken);
-            await loadMe();
+            const token = res?.data?.accessToken || res?.accessToken;
+            if (token) {
+              setAccessToken(token);
+              await loadMe();
+            }
+          } catch {
+            // No active session
           }
-        } catch {
-          // No active session
         }
-      }
       setIsLoading(false);
-    };
+      };
 
-    initAuth();
-  }, []);
+      initAuth();
+    }, []);
 
   const signUp = async (
     email: string,
@@ -130,76 +131,78 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         referralCode: referralCode ? referralCode.trim().toUpperCase() : undefined,
       });
 
-      if (res?.accessToken) {
-        setAccessToken(res.accessToken);
-        await loadMe();
+        const token = res?.data?.accessToken || res?.accessToken;
+        if (token) {
+          setAccessToken(token);
+          await loadMe();
+        }
+
+        toast({
+          title: "Account created!",
+          description: "Your account is pending admin approval.",
+        });
+
+        return { error: null };
+      } catch (error: any) {
+        return { error: error instanceof Error ? error : new Error(String(error)) };
       }
+    };
 
-      toast({
-        title: "Account created!",
-        description: "Your account is pending admin approval.",
-      });
+    const signIn = async (email: string, password: string) => {
+      try {
+        const res = await api.post("/auth/login", {
+          email,
+          password,
+        });
 
-      return { error: null };
-    } catch (error: any) {
-      return { error: error instanceof Error ? error : new Error(String(error)) };
-    }
-  };
+          const token = res?.data?.accessToken || res?.accessToken;
+          if (token) {
+            setAccessToken(token);
+            await loadMe();
+          }
 
-  const signIn = async (email: string, password: string) => {
-    try {
-      const res = await api.post("/auth/login", {
-        email,
-        password,
-      });
+          return { error: null };
+        } catch (error: any) {
+          return { error: error instanceof Error ? error : new Error(String(error)) };
+        }
+      };
 
-      if (res?.accessToken) {
-        setAccessToken(res.accessToken);
-        await loadMe();
+      const signOut = async () => {
+        try {
+          await api.post("/auth/logout", {});
+        } catch {
+          // Ignore network errors on logout
+        } finally {
+          setAccessToken(null);
+          setUser(null);
+          setProfile(null);
+          setRole(null);
+        }
+      };
+
+      const value: AuthContextType = {
+        user,
+        session: getAccessToken() ? { access_token: getAccessToken()! } : null,
+        profile,
+        role,
+        isLoading,
+        isAdmin: role === AppRole.ADMIN,
+        isOwner: role === AppRole.OWNER,
+        isRenter: role === AppRole.RENTER,
+        isApproved: profile?.status === ApprovalStatus.APPROVED,
+        signUp,
+        signIn,
+        signOut,
+        refreshProfile: loadMe as any,
+      };
+
+      return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+    };
+
+    export const useAuth = () => {
+      const context = useContext(AuthContext);
+      if (context === undefined) {
+        throw new Error("useAuth must be used within an AuthProvider");
       }
-
-      return { error: null };
-    } catch (error: any) {
-      return { error: error instanceof Error ? error : new Error(String(error)) };
-    }
-  };
-
-  const signOut = async () => {
-    try {
-      await api.post("/auth/logout", {});
-    } catch {
-      // Ignore network errors on logout
-    } finally {
-      setAccessToken(null);
-      setUser(null);
-      setProfile(null);
-      setRole(null);
-    }
-  };
-
-  const value: AuthContextType = {
-    user,
-    session: getAccessToken() ? { access_token: getAccessToken()! } : null,
-    profile,
-    role,
-    isLoading,
-    isAdmin: role === AppRole.ADMIN,
-    isOwner: role === AppRole.OWNER,
-    isRenter: role === AppRole.RENTER,
-    isApproved: profile?.status === ApprovalStatus.APPROVED,
-    signUp,
-    signIn,
-    signOut,
-    refreshProfile: loadMe as any,
-  };
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-};
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
-};
+      return context;
+    };

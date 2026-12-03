@@ -16,7 +16,7 @@ dotenv_1.default.config({ path: path_1.default.resolve(process.cwd(), ".env") })
 dotenv_1.default.config({ path: path_1.default.resolve(__dirname, "../../.env") });
 dotenv_1.default.config({ path: path_1.default.resolve(__dirname, "../../../.env") });
 const envSchema = zod_1.z.object({
-    NODE_ENV: zod_1.z.enum(["development", "test", "production"]).default("development"),
+    NODE_ENV: zod_1.z.enum(["development", "test", "production"]).default(process.env.VERCEL === "1" ? "production" : "development"),
     PORT: zod_1.z.coerce.number().default(4000),
     DATABASE_URL: zod_1.z.string().default("postgresql://yegnabet_user:87654321@localhost:5432/yegnabet?schema=public"),
     REDIS_URL: zod_1.z.string().default("redis://localhost:6379"),

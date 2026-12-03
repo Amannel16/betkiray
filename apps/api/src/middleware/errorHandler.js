@@ -35,6 +35,14 @@ const errorHandler = (err, req, res, _next) => {
                 message: "Requested record was not found.",
             });
         }
+        if (err.code === "P2021" || err.code === "P2022") {
+            logger_js_1.logger.error({ err, requestId, prismaCode: err.code }, "Database schema mismatch (table or column missing). Run prisma db push / migrate deploy.");
+            return res.status(500).json({
+                success: false,
+                code: errorCodes_js_1.ErrorCodes.INTERNAL_SERVER_ERROR,
+                message: "Database schema is not up to date. Please run database migrations.",
+            });
+        }
     }
     // SyntaxError on JSON body parsing
     if (err instanceof SyntaxError && "body" in err) {

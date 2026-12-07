@@ -7,16 +7,14 @@ const REFRESH_TOKEN_KEY = "betkiray_refresh_token";
 const LEGACY_ACCESS_TOKEN_KEY = "yegnabet_access_token";
 const LEGACY_REFRESH_TOKEN_KEY = "yegnabet_refresh_token";
 
+const DEFAULT_API_URL = "https://betkiray-2g14.vercel.app/api/v1";
+
 const getBaseUrl = (): string => {
+  if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
   const extra = (Constants.expoConfig?.extra ?? {}) as { apiUrl?: string };
   if (extra.apiUrl) return extra.apiUrl;
-  if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
 
-  // Smart defaults for local development
-  if (Platform.OS === "android") {
-    return "http://10.0.2.2:4000/api/v1";
-  }
-  return "http://localhost:4000/api/v1";
+  return DEFAULT_API_URL;
 };
 
 export const API_BASE_URL = getBaseUrl();

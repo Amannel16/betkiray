@@ -1,13 +1,10 @@
 {
   "expo": {
-    "name": "YegnaBet",
-    "slug": "yegnabet-mobile",
     "name": "Betkiray",
     "slug": "betkiray",
     "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/logo.png",
-    "scheme": "yegnabet",
     "scheme": "betkiray",
     "userInterfaceStyle": "light",
     "splash": {
@@ -18,15 +15,12 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.yegnabet.app",
       "bundleIdentifier": "com.betkiray.app",
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Allow YegnaBet to access your photos to attach images to your room listings."
         "NSPhotoLibraryUsageDescription": "Allow Betkiray to access your photos to attach images to your room listings."
       }
     },
     "android": {
-      "package": "com.yegnabet.app",
       "package": "com.betkiray.app",
       "permissions": [
         "READ_EXTERNAL_STORAGE",
@@ -37,7 +31,6 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow YegnaBet to access your photos to attach images to your room listings."
           "photosPermission": "Allow Betkiray to access your photos to attach images to your room listings."
         }
       ],
@@ -46,7 +39,7 @@
       "expo-status-bar"
     ],
     "extra": {
-      "apiUrl": "http://10.0.2.2:4000/api/v1"
+      "apiUrl": "https://betkiray-2g14.vercel.app/api/v1"
     }
   }
 }

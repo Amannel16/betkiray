@@ -17,7 +17,7 @@ export const presignedUrlRequestSchema = z
     fileName: z.string().min(1, "File name is required"),
     fileType: uploadTypeEnum,
     contentType: z.string().min(1, "Content type is required"),
-    fileSize: z.number().positive("File size must be positive"),
+    fileSize: z.number().int().positive("File size must be positive"),
     folder: uploadFolderEnum.default("rooms"),
   })
   .superRefine((data, ctx) => {
@@ -55,6 +55,12 @@ export const presignedUrlRequestSchema = z
   });
 
 export type PresignedUrlRequest = z.infer<typeof presignedUrlRequestSchema>;
+
+export const finalizeUploadSchema = z.object({
+  uploadId: z.string().uuid(),
+  folder: uploadFolderEnum,
+  fileType: uploadTypeEnum,
+});
 
 export const attachRoomImagesSchema = z.object({
   images: z

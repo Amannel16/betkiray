@@ -1,22 +1,51 @@
 /**
- * Realtime Client for YegnaBet Web
- * Connects to the Node.js Socket.IO backend gateway or falls back to
- * periodic polling when offline/disconnected.
+ * Realtime Client for Betkiray Web
+ * Connects to the Node.js Socket.IO backend gateway when supported,
+ * or gracefully skips WebSocket connections on serverless hosts (e.g. Vercel).
  */
 
 import { getAccessToken } from "./api";
 
 type EventCallback<T = any> = (data: T) => void;
 
+const MAX_INITIAL_RETRIES = 2;
+
 class RealtimeClient {
   private listeners: Map<string, Set<EventCallback>> = new Map();
   private ws: WebSocket | null = null;
   private reconnectTimer: any = null;
   private isConnecting = false;
+  private hasConnectedOnce = false;
+  private consecutiveFailures = 0;
+  private disabled = false;
+
+  private get baseHttpUrl(): string {
+    return (
+      import.meta.env.VITE_WS_URL ||
+      import.meta.env.VITE_API_URL ||
+      "http://localhost:4000/api/v1"
+    ).replace(/\/api\/v1\/?$/, "");
+  }
+
+  private isRealtimeSupported(): boolean {
+    if (this.disabled) return false;
+    if (import.meta.env.VITE_ENABLE_WS === "false") return false;
+
+    try {
+      const parsed = new URL(this.baseHttpUrl);
+      // Vercel Serverless Functions do not support persistent WebSocket upgrades
+      if (parsed.hostname.endsWith(".vercel.app")) {
+        return false;
+      }
+    } catch {
+      return false;
+    }
+
+    return typeof WebSocket !== "undefined";
+  }
 
   private get wsUrl(): string {
-    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4000/api/v1";
-    const base = apiUrl.replace(/\/api\/v1\/?$/, "");
+    const base = this.baseHttpUrl;
     const wsProto = base.startsWith("https") ? "wss:" : "ws:";
     const host = base.replace(/^https?:\/\//, "");
     const token = getAccessToken();
@@ -25,7 +54,7 @@ class RealtimeClient {
 
   connect(): void {
     const token = getAccessToken();
-    if (!token || this.ws || this.isConnecting) return;
+    if (!token || this.ws || this.isConnecting || !this.isRealtimeSupported()) return;
 
     this.isConnecting = true;
 
@@ -34,6 +63,8 @@ class RealtimeClient {
 
       this.ws.onopen = () => {
         this.isConnecting = false;
+        this.hasConnectedOnce = true;
+        this.consecutiveFailures = 0;
         // Engine.IO handshake probe response
         this.ws?.send("2probe");
       };
@@ -67,26 +98,37 @@ class RealtimeClient {
       };
 
       this.ws.onclose = () => {
-        this.cleanup();
-        this.scheduleReconnect();
+        this.handleFailure();
       };
 
       this.ws.onerror = () => {
-        this.cleanup();
-        this.scheduleReconnect();
+        this.handleFailure();
       };
     } catch {
-      this.cleanup();
-      this.scheduleReconnect();
+      this.handleFailure();
     }
   }
 
+  private handleFailure(): void {
+    this.cleanup();
+    this.consecutiveFailures += 1;
+
+    // Stop retrying if server never accepted WebSockets (e.g. serverless backend)
+    if (!this.hasConnectedOnce && this.consecutiveFailures >= MAX_INITIAL_RETRIES) {
+      this.disabled = true;
+      return;
+    }
+
+    this.scheduleReconnect();
+  }
+
   private scheduleReconnect(): void {
-    if (this.reconnectTimer) return;
+    if (this.reconnectTimer || this.disabled || !this.isRealtimeSupported()) return;
+    const delay = Math.min(30000, 5000 * Math.max(1, this.consecutiveFailures));
     this.reconnectTimer = setTimeout(() => {
       this.reconnectTimer = null;
       this.connect();
-    }, 5000);
+    }, delay);
   }
 
   private cleanup(): void {
@@ -113,7 +155,7 @@ class RealtimeClient {
     }
     this.listeners.get(event)!.add(callback);
 
-    // Auto-connect if not already connected
+    // Auto-connect if supported and not already connected
     this.connect();
 
     // Return unbind function
@@ -143,4 +185,3 @@ class RealtimeClient {
 }
 
 export const realtime = new RealtimeClient();
-

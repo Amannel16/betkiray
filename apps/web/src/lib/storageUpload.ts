@@ -9,6 +9,7 @@ import {
 export interface DirectUploadResult {
   publicUrl: string;
   key: string;
+  thumbnailUrl?: string;
 }
 
 export interface DirectUploadOptions {
@@ -18,7 +19,7 @@ export interface DirectUploadOptions {
 
 /**
  * Directly uploads an image or video to Cloudflare R2 using a Presigned URL.
- * File binaries bypass the Node.js backend completely, preventing server RAM spikes.
+ * Files upload to private storage before the API publishes them.
  *
  * Strict validation:
  * - Images: strictly under 5MB (JPEG, PNG, WebP)
@@ -31,6 +32,7 @@ export async function uploadDirectToStorage(
   const { folder = "rooms", onProgress } = options;
   const isVideo = file.type.startsWith("video/");
   const isImage = file.type.startsWith("image/");
+  const fileType = isVideo ? "video" : "image";
 
   if (!isImage && !isVideo) {
     throw new Error(`Unsupported file category: ${file.type}. Please select an image or video.`);
@@ -62,19 +64,18 @@ export async function uploadDirectToStorage(
   const presignedRes = await api.post<{
     data: {
       uploadUrl: string;
-      publicUrl: string;
-      key: string;
+      uploadId: string;
       expiresIn: number;
     };
   }>("/uploads/presigned-url", {
     fileName: file.name,
-    fileType: isVideo ? "video" : "image",
+    fileType,
     contentType: file.type,
     fileSize: file.size,
     folder,
   });
 
-  const { uploadUrl, publicUrl, key } = presignedRes.data;
+  const { uploadUrl, uploadId } = presignedRes.data;
 
   if (
     typeof window !== "undefined" &&
@@ -86,7 +87,7 @@ export async function uploadDirectToStorage(
     );
   }
 
-  // 2. Direct PUT to Cloudflare R2 (Bypasses backend server completely)
+  // 2. Direct PUT to the private bucket
   await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", uploadUrl, true);
@@ -123,5 +124,10 @@ export async function uploadDirectToStorage(
     xhr.send(file);
   });
 
-  return { publicUrl, key };
+  const { data } = await api.post<{ data: DirectUploadResult }>("/uploads/finalize", {
+    uploadId,
+    fileType,
+    folder,
+  });
+  return data;
 }

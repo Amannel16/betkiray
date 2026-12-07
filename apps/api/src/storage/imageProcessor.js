@@ -15,7 +15,6 @@ async function processRoomImage(inputBuffer) {
         fit: "inside",
         withoutEnlargement: true,
     })
-        .withMetadata({ exif: {} }) // Strip EXIF & GPS
         .webp({ quality: 85 })
         .toBuffer();
     // 2. Generate thumbnail (400x300 cover crop for fast lists and previews)
@@ -27,7 +26,6 @@ async function processRoomImage(inputBuffer) {
         fit: "cover",
         position: "center",
     })
-        .withMetadata({ exif: {} })
         .webp({ quality: 80 })
         .toBuffer();
     return {

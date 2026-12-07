@@ -76,6 +76,16 @@ export async function uploadDirectToStorage(
 
   const { uploadUrl, publicUrl, key } = presignedRes.data;
 
+  if (
+    typeof window !== "undefined" &&
+    window.location.protocol === "https:" &&
+    uploadUrl.startsWith("http://")
+  ) {
+    throw new Error(
+      "Storage endpoint is using HTTP/localhost instead of Cloudflare R2 HTTPS. Configure S3_ENDPOINT and S3_PUBLIC_ENDPOINT on your backend."
+    );
+  }
+
   // 2. Direct PUT to Cloudflare R2 (Bypasses backend server completely)
   await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
@@ -103,7 +113,11 @@ export async function uploadDirectToStorage(
     };
 
     xhr.onerror = () => {
-      reject(new Error("Network error during direct storage upload to Cloudflare R2"));
+      reject(
+        new Error(
+          "Network error during direct storage upload to Cloudflare R2 (verify your R2 bucket CORS policy allows PUT from this website)."
+        )
+      );
     };
 
     xhr.send(file);

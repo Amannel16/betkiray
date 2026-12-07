@@ -10,14 +10,21 @@ class StorageService {
     bucket;
     constructor() {
         this.bucket = env_js_1.env.S3_BUCKET;
+        let cleanEndpoint = env_js_1.env.S3_ENDPOINT.replace(/\/$/, "");
+        if (env_js_1.env.S3_FORCE_PATH_STYLE && cleanEndpoint.endsWith(`/${this.bucket}`)) {
+            cleanEndpoint = cleanEndpoint.slice(0, -(this.bucket.length + 1));
+        }
         this.client = new client_s3_1.S3Client({
-            endpoint: env_js_1.env.S3_ENDPOINT,
+            endpoint: cleanEndpoint,
             region: env_js_1.env.S3_REGION,
             credentials: {
                 accessKeyId: env_js_1.env.S3_ACCESS_KEY,
                 secretAccessKey: env_js_1.env.S3_SECRET_KEY,
             },
             forcePathStyle: env_js_1.env.S3_FORCE_PATH_STYLE,
+            // Required for AWS SDK v3.729+ with Cloudflare R2 presigned PUT URLs from browsers
+            requestChecksumCalculation: "WHEN_REQUIRED",
+            responseChecksumValidation: "WHEN_REQUIRED",
         });
     }
     getPublicUrl(key) {

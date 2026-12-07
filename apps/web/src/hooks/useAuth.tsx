@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { api, setAccessToken, getAccessToken, onAuthFailed } from "@/lib/api";
+import { realtime } from "@/lib/realtime";
 import { useToast } from "@/hooks/use-toast";
 import { AppRole, ApprovalStatus, UserProfile } from "@yegnabet/shared";
 
@@ -79,6 +80,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setRole(u.role);
       return true;
     } catch {
+      realtime.disconnect();
       setUser(null);
       setProfile(null);
       setRole(null);
@@ -88,6 +90,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     onAuthFailed(() => {
+      realtime.disconnect();
       setUser(null);
       setProfile(null);
       setRole(null);
@@ -174,6 +177,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           // Ignore network errors on logout
         } finally {
           setAccessToken(null);
+          realtime.disconnect();
           setUser(null);
           setProfile(null);
           setRole(null);

@@ -209,9 +209,10 @@ const RoomForm = ({ onSuccess, onCancel, initialData }: RoomFormProps) => {
         for (let i = 0; i < newFiles.length; i++) {
           const file = newFiles[i];
           setUploadProgress(`Uploading image ${i + 1} of ${newFiles.length}...`);
-          const { publicUrl } = await uploadDirectToStorage(file, { folder: "rooms" });
+          const { publicUrl, thumbnailUrl } = await uploadDirectToStorage(file, { folder: "rooms" });
           directImages.push({
             url: publicUrl,
+            thumbnailUrl,
             description: "",
           });
         }
@@ -449,7 +450,7 @@ const RoomForm = ({ onSuccess, onCancel, initialData }: RoomFormProps) => {
             </span>
           </div>
           <p className="text-xs text-muted-foreground">
-            Strict limit: Maximum 5MB per image. Allowed formats: JPEG, PNG, WebP. Files upload directly to Cloudflare R2 storage without consuming server memory.
+            Maximum 5 MB per image. Allowed formats are JPEG, PNG, and WebP.
           </p>
 
           {images.length > 0 && (

@@ -56,12 +56,20 @@ class RoomImageService {
         if (currentCount + images.length > shared_1.MAX_ROOM_IMAGES) {
             throw AppError_js_1.AppError.badRequest(errorCodes_js_1.ErrorCodes.IMAGE_LIMIT_REACHED, `Maximum ${shared_1.MAX_ROOM_IMAGES} images allowed per room. You already have ${currentCount}.`);
         }
-        const records = await roomRepository_js_1.roomRepository.addImages(roomId, images.map((img, idx) => ({
-            url: img.url,
-            thumbnailUrl: img.thumbnailUrl ?? null,
-            description: img.description ?? null,
-            displayOrder: currentCount + idx,
-        })));
+        const imageBase = storageService_js_1.storageService.getPublicUrl(`rooms/${ownerId}/`);
+        const records = await roomRepository_js_1.roomRepository.addImages(roomId, images.map((img, idx) => {
+            const filename = img.url.slice(imageBase.length);
+            if (!img.url.startsWith(imageBase) ||
+                !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.webp$/.test(filename)) {
+                throw AppError_js_1.AppError.badRequest(errorCodes_js_1.ErrorCodes.VALIDATION_ERROR, "Attach images published by your account.");
+            }
+            return {
+                url: img.url,
+                thumbnailUrl: img.url.replace(/\.webp$/, "-thumb.webp"),
+                description: img.description ?? null,
+                displayOrder: currentCount + idx,
+            };
+        }));
         return records;
     }
     async deleteImage(roomId, imageId, ownerId, isAdmin = false) {

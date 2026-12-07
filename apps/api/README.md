@@ -9,6 +9,14 @@ YegnaBet REST API & Background Processing Service for the Ethiopian room-rental 
 - **Cache & Queues:** Redis 7 with BullMQ
 - **Realtime:** Socket.IO with Redis adapter and JWT handshake
 - **Image Processing:** Sharp (EXIF GPS stripping, WebP compression, thumbnail generation)
+
+### Direct media uploads
+
+Create a private bucket for `S3_UPLOAD_BUCKET` and use a separate public media bucket for `S3_BUCKET`. Keep public access disabled on the upload bucket and add a lifecycle rule to expire staged objects after one day. Give the API credentials read and write access to both buckets so the API can validate staged uploads, publish images and thumbnails, and copy videos without downloading them.
+
+Set `S3_ENDPOINT` to the S3 API endpoint and `S3_PUBLIC_BUCKET_URL` to the full public bucket base URL, such as `https://media.example.com` or `http://localhost:9000/room-images`. Set `S3_UPLOAD_ENDPOINT` when clients need a different address for the S3 API. Allow browser PUT requests from the web app’s origin on the private upload bucket, with `Content-Type` allowed in its CORS policy.
+
+The browser and mobile apps call `POST /api/v1/uploads/presigned-url`, send the file as a raw PUT, and call `POST /api/v1/uploads/finalize` with the returned upload ID, folder, and file type. Update the API and upload clients together when deploying this flow.
 - **External Notifications:** Telegram Bot API (`@hibret_tech`)
 
 ## Directory Architecture

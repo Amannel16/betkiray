@@ -52,7 +52,7 @@ export type UploadableAsset =
 
 /**
  * Uploads an image or video directly from the mobile device to Cloudflare R2
- * using a Presigned URL, completely bypassing Express Node.js RAM.
+ * using a presigned URL, then asks the API to publish the media.
  *
  * Strict validation:
  * - Image: strictly under 5MB (JPEG, PNG, WebP)
@@ -61,7 +61,7 @@ export type UploadableAsset =
 export async function uploadDirectToStorage(
   asset: UploadableAsset,
   options: DirectUploadOptions = {}
-): Promise<{ publicUrl: string; key: string }> {
+): Promise<{ publicUrl: string; key: string; thumbnailUrl?: string }> {
   const { folder = "rooms" } = options;
 
   const ext = (asset.uri.split(".").pop() ?? (asset.type === "video" ? "mp4" : "jpg")).toLowerCase();
@@ -71,7 +71,8 @@ export async function uploadDirectToStorage(
 
   // Fetch local file as blob to get exact size and payload for PUT
   const fileBlob = await (await fetch(asset.uri)).blob();
-  const fileSize = fileBlob.size || asset.fileSize || 0;
+  const fileSize = fileBlob.size;
+  const fileType = isVideo ? "video" : "image";
 
   if (isVideo) {
     if (!ALLOWED_VIDEO_MIME_TYPES.includes(contentType)) {
@@ -97,18 +98,18 @@ export async function uploadDirectToStorage(
   const fileName = ("fileName" in asset && asset.fileName) || `media_${Date.now()}.${ext}`;
   const presignedRes = await api.post<{
     uploadUrl: string;
-    publicUrl: string;
-    key: string;
+    uploadId: string;
     expiresIn: number;
   }>("/uploads/presigned-url", {
     fileName,
-    fileType: isVideo ? "video" : "image",
+    fileType,
     contentType,
     fileSize,
     folder,
   });
 
-  const { uploadUrl, publicUrl, key } = presignedRes.data || (presignedRes as any);
+  if (!presignedRes.data) throw new Error("The upload URL was missing from the server response.");
+  const { uploadUrl, uploadId } = presignedRes.data;
 
   // 2. Direct PUT to Cloudflare R2
   const uploadResponse = await fetch(uploadUrl, {
@@ -123,7 +124,13 @@ export async function uploadDirectToStorage(
     throw new Error(`Storage upload failed with status ${uploadResponse.status}`);
   }
 
-  return { publicUrl, key };
+  const { data } = await api.post<{ publicUrl: string; key: string; thumbnailUrl?: string }>("/uploads/finalize", {
+    uploadId,
+    fileType,
+    folder,
+  });
+  if (!data) throw new Error("The published media was missing from the server response.");
+  return data;
 }
 
 /**
@@ -135,11 +142,11 @@ export async function uploadRoomImages(
 ): Promise<void> {
   if (!assets.length) return;
 
-  const uploaded: { url: string; description?: string }[] = [];
+  const uploaded: { url: string; thumbnailUrl?: string }[] = [];
 
   for (const asset of assets) {
-    const { publicUrl } = await uploadDirectToStorage(asset, { folder: "rooms" });
-    uploaded.push({ url: publicUrl });
+    const { publicUrl, thumbnailUrl } = await uploadDirectToStorage(asset, { folder: "rooms" });
+    uploaded.push({ url: publicUrl, thumbnailUrl });
   }
 
   // Attach all uploaded URLs directly to room in DB

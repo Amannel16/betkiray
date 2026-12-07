@@ -7,8 +7,15 @@ exports.getPresignedUploadUrl = void 0;
 const node_crypto_1 = require("node:crypto");
 const node_path_1 = __importDefault(require("node:path"));
 const storageService_js_1 = require("../storage/storageService.js");
+const env_js_1 = require("../config/env.js");
+const AppError_js_1 = require("../errors/AppError.js");
+const errorCodes_js_1 = require("../errors/errorCodes.js");
 const getPresignedUploadUrl = async (req, res, next) => {
     try {
+        if (process.env.VERCEL === "1" &&
+            (!env_js_1.env.S3_ENDPOINT || env_js_1.env.S3_ENDPOINT.includes("localhost") || env_js_1.env.S3_ENDPOINT.includes("127.0.0.1"))) {
+            throw new AppError_js_1.AppError(503, errorCodes_js_1.ErrorCodes.INTERNAL_SERVER_ERROR, "Cloudflare R2 storage is not configured on the backend (S3_ENDPOINT is missing).");
+        }
         const { fileName, contentType, folder } = req.body;
         const userId = req.user?.id || "anonymous";
         // Clean filename and extract extension

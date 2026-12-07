@@ -40,4 +40,5 @@ const shared_1 = require("@yegnabet/shared");
 const uploadController = __importStar(require("../controllers/uploadController.js"));
 const router = (0, express_1.Router)();
 router.post("/presigned-url", auth_js_1.authenticate, (0, validate_js_1.validate)({ body: shared_1.presignedUrlRequestSchema }), uploadController.getPresignedUploadUrl);
+router.post("/finalize", auth_js_1.authenticate, (0, validate_js_1.validate)({ body: shared_1.finalizeUploadSchema }), uploadController.finalizeUpload);
 exports.default = router;

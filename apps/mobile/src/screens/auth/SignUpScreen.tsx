@@ -16,8 +16,10 @@ const SignUpScreen: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
   const [loading, setLoading] = useState(false);
 
   const submit = async () => {
-    if (!name || !email || !password) {
-      Alert.alert("Missing info", "Name, email and password are required");
+    if (!name || !email || !password || (role === "owner" && !phone.trim())) {
+      Alert.alert("Missing info", role === "owner" && !phone.trim()
+        ? "Contact phone is required for owners"
+        : "Name, email and password are required");
       return;
     }
     setLoading(true);
@@ -34,7 +36,7 @@ const SignUpScreen: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
         <View style={styles.card}>
           <Field label="Full name" value={name} onChangeText={setName} />
           <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" />
-          <Field label="Phone" value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
+          <Field label={role === "owner" ? "Contact phone (required)" : "Phone (optional)"} value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
           <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry />
           <Field label="Referral code (optional)" value={referral} onChangeText={setReferral} autoCapitalize="characters" />
 

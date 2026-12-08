@@ -50,6 +50,32 @@ const prisma_js_1 = require("../src/db/prisma.js");
             await middleware(req, res, next);
             node_assert_1.default.strictEqual(nextCalledWith, undefined);
         });
+        (0, node_test_1.it)("should reject owner registration without a contact phone", async () => {
+            req.body = {
+                email: "owner@example.com",
+                password: "ValidPassword123!",
+                name: "Room Owner",
+                role: shared_1.AppRole.OWNER,
+            };
+            const middleware = (0, validate_js_1.validate)({ body: shared_1.registerSchema });
+            await middleware(req, res, next);
+            node_assert_1.default.ok(nextCalledWith instanceof AppError_js_1.AppError);
+            node_assert_1.default.strictEqual(nextCalledWith.code, errorCodes_js_1.ErrorCodes.VALIDATION_ERROR);
+            node_assert_1.default.match(nextCalledWith.message, /contact phone is required/i);
+        });
+        (0, node_test_1.it)("should accept owner registration with a valid contact phone", async () => {
+            req.body = {
+                email: "owner@example.com",
+                password: "ValidPassword123!",
+                name: "Room Owner",
+                role: shared_1.AppRole.OWNER,
+                phone: "+251912345678",
+            };
+            const middleware = (0, validate_js_1.validate)({ body: shared_1.registerSchema });
+            await middleware(req, res, next);
+            node_assert_1.default.strictEqual(nextCalledWith, undefined);
+            node_assert_1.default.strictEqual(req.body.phone, "+251912345678");
+        });
         (0, node_test_1.it)("should call next(AppError) with VALIDATION_ERROR on invalid payload", async () => {
             req.body = {
                 email: "not-an-email",

@@ -39,6 +39,7 @@ interface AuthContextType {
     password: string,
     name: string,
     role: AppRole,
+    phone?: string,
     referralCode?: string
   ) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
@@ -131,6 +132,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         password,
         name,
         role,
+        phone: phone || undefined,
         referralCode: referralCode ? referralCode.trim().toUpperCase() : undefined,
       });
 

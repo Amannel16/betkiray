@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Mail, Lock, User, Building, Users, ArrowRight, Loader2 } from "lucide-react";
+import { Mail, Lock, User, Phone, Building, Users, ArrowRight, Loader2 } from "lucide-react";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { registerSchema } from "@yegnabet/shared";
 import { z } from "zod";
 
 type AuthMode = "login" | "register";
@@ -33,9 +34,10 @@ const Auth = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [referralCode, setReferralCode] = useState(searchParams.get("ref") ?? "");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; name?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string; name?: string; phone?: string }>({});
 
   useEffect(() => {
     const urlMode = searchParams.get("mode");
@@ -54,26 +56,50 @@ const Auth = () => {
   }, [user, authLoading, navigate]);
 
   const validateForm = () => {
-    const newErrors: { email?: string; password?: string; name?: string } = {};
+    const newErrors: { email?: string; password?: string; name?: string; phone?: string } = {};
 
-    try {
-      emailSchema.parse(email);
-    } catch (e) {
-      if (e instanceof z.ZodError) {
-        newErrors.email = e.errors[0].message;
+    if (mode === "register") {
+      const result = registerSchema.safeParse({
+        email,
+        password,
+        name,
+        phone: phone.trim() || undefined,
+        role,
+      });
+      if (!result.success) {
+        for (const issue of result.error.issues) {
+          switch (issue.path[0]) {
+            case "email":
+              if (!newErrors.email) newErrors.email = issue.message;
+              break;
+            case "password":
+              if (!newErrors.password) newErrors.password = issue.message;
+              break;
+            case "name":
+              if (!newErrors.name) newErrors.name = issue.message;
+              break;
+            case "phone":
+              if (!newErrors.phone) newErrors.phone = issue.message;
+              break;
+          }
+        }
       }
-    }
-
-    try {
-      passwordSchema.parse(password);
-    } catch (e) {
-      if (e instanceof z.ZodError) {
-        newErrors.password = e.errors[0].message;
+    } else {
+      try {
+        emailSchema.parse(email);
+      } catch (e) {
+        if (e instanceof z.ZodError) {
+          newErrors.email = e.errors[0].message;
+        }
       }
-    }
 
-    if (mode === "register" && !name.trim()) {
-      newErrors.name = "Name is required";
+      try {
+        passwordSchema.parse(password);
+      } catch (e) {
+        if (e instanceof z.ZodError) {
+          newErrors.password = e.errors[0].message;
+        }
+      }
     }
 
     setErrors(newErrors);
@@ -106,7 +132,7 @@ const Auth = () => {
           navigate("/");
         }
       } else {
-        const { error } = await signUp(email, password, name, role, referralCode || undefined);
+        const { error } = await signUp(email, password, name, role, phone.trim() || undefined, referralCode || undefined);
         if (error) {
           if (error.message.includes("already registered")) {
             toast({
@@ -242,6 +268,32 @@ const Auth = () => {
                   {errors.name && (
                     <p className="text-xs text-red-500">{errors.name}</p>
                   )}
+                </div>
+              )}
+
+              {/* Owner contact (Register only) */}
+              {mode === "register" && role === "owner" && (
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Contact Phone <span className="text-red-500">*</span></Label>
+                  <div className="relative">
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                    <Input
+                      id="phone"
+                      type="tel"
+                      placeholder="+251912345678"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className={cn("pl-10", errors.phone && "border-red-500")}
+                      required
+                      aria-invalid={Boolean(errors.phone)}
+                    />
+                  </div>
+                  {errors.phone && (
+                    <p className="text-xs text-red-500">{errors.phone}</p>
+                  )}
+                  <p className="text-xs text-muted-foreground">
+                    Renters will use this number to contact you about your room.
+                  </p>
                 </div>
               )}
 

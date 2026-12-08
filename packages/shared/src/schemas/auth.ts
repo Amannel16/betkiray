@@ -11,6 +11,14 @@ export const registerSchema = z.object({
   phone: z.string().trim().regex(phoneRegex, "Invalid phone number format (e.g., +251912345678 or 0912345678)").optional().nullable(),
   role: z.nativeEnum(AppRole).default(AppRole.RENTER),
   referralCode: z.string().trim().max(16).optional().nullable(),
+}).superRefine((data, ctx) => {
+  if (data.role === AppRole.OWNER && !data.phone) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["phone"],
+      message: "Contact phone is required for owners",
+    });
+  }
 });
 
 export const loginSchema = z.object({

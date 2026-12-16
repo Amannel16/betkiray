@@ -1,5 +1,13 @@
 {
+  "functions": {
+    "api/page.mjs": {
+      "includeFiles": "{dist/index.html,src/i18n/locales/*.json}"
+    }
+  },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/:route*",
+      "destination": "/api/page?route=:route*"
+    }
   ]
 }

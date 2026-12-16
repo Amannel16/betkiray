@@ -47,7 +47,7 @@ const RoomCard = ({ room }: RoomCardProps) => {
       {/* Visual Image Container */}
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <img
-          src={displayImage}
+          src={displayImage} width={640} height={400} loading="lazy" decoding="async"
           alt={room.title}
           className={cn(
             "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105",

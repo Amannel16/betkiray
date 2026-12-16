@@ -18,6 +18,12 @@ const paymentRoutes_js_1 = __importDefault(require("./paymentRoutes.js"));
 const roommates_routes_js_1 = __importDefault(require("../modules/roommates/roommates.routes.js"));
 const uploadRoutes_js_1 = __importDefault(require("./uploadRoutes.js"));
 const apiV1 = (0, express_1.Router)();
+apiV1.get("/discovery", async (_req,res,next)=>{
+    try {
+        const snapshot = await require("../services/discovery.js").inventory(require("../db/prisma.js").prisma);
+        res.set({"X-Robots-Tag":"noindex","Cache-Control":"no-store"}).json(snapshot);
+    } catch(e) { next(e); }
+});
 apiV1.use("/auth", authRoutes_js_1.default);
 apiV1.use("/users", userRoutes_js_1.default);
 apiV1.use("/rooms", roomRoutes_js_1.default);

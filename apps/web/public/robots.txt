@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://yegnabet.com/sitemap.xml
-Sitemap: https://betkiray.com/sitemap.xml

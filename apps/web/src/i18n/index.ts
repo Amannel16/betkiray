@@ -20,6 +20,7 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
+    lng: /^\/(am|om|ti|sid)$/.exec(location.pathname)?.[1] || (location.pathname === "/" ? "en" : undefined),
     resources: {
       en: { translation: en },
       am: { translation: am },

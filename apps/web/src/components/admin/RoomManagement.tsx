@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
@@ -84,7 +85,8 @@ const RoomManagement = () => {
       }
       return res.data;
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      if (variables.status === "approved") track("listing_approved");
       queryClient.invalidateQueries({ queryKey: ["admin-rooms"] });
       queryClient.invalidateQueries({ queryKey: ["admin-stats"] });
       setSelectedRoom(null);

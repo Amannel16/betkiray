@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+import { Discovery, PublicPage, Listing } from "./Discovery";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,22 +8,22 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { NotificationsProvider } from "@/hooks/useNotifications";
 import Index from "./pages/Index";
-import Rooms from "./pages/Rooms";
-import RoomDetail from "./pages/RoomDetail";
-import Auth from "./pages/Auth";
-import Favorites from "./pages/Favorites";
-import AdminDashboard from "./pages/AdminDashboard";
-import OwnerDashboard from "./pages/OwnerDashboard";
-import Notifications from "./pages/Notifications";
-import NotificationSettings from "./pages/NotificationSettings";
-import Profile from "./pages/Profile";
-import Messages from "./pages/Messages";
+const Rooms = lazy(() => import("./pages/Rooms"));
+const RoomDetail = lazy(() => import("./pages/RoomDetail"));
+const Auth = lazy(() => import("./pages/Auth"));
+const Favorites = lazy(() => import("./pages/Favorites"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const OwnerDashboard = lazy(() => import("./pages/OwnerDashboard"));
+const Notifications = lazy(() => import("./pages/Notifications"));
+const NotificationSettings = lazy(() => import("./pages/NotificationSettings"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Messages = lazy(() => import("./pages/Messages"));
 import NotFound from "./pages/NotFound";
-import RoommateHomePage from "./pages/roommates/RoommateHomePage";
-import FindRoommatePage from "./pages/roommates/FindRoommatePage";
-import RoommateDetailPage from "./pages/roommates/RoommateDetailPage";
-import CreateRoommateListingPage from "./pages/roommates/CreateRoommateListingPage";
-import MyRoommateDashboardPage from "./pages/roommates/MyRoommateDashboardPage";
+const RoommateHomePage = lazy(() => import("./pages/roommates/RoommateHomePage"));
+const FindRoommatePage = lazy(() => import("./pages/roommates/FindRoommatePage"));
+const RoommateDetailPage = lazy(() => import("./pages/roommates/RoommateDetailPage"));
+const CreateRoommateListingPage = lazy(() => import("./pages/roommates/CreateRoommateListingPage"));
+const MyRoommateDashboardPage = lazy(() => import("./pages/roommates/MyRoommateDashboardPage"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -43,10 +45,12 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <Routes>
+          <Discovery><Suspense fallback={<main className="container py-16" aria-busy="true">Betkiray</main>}><Routes>
+            {["am","om","ti","sid"].map(code=><Route key={code} path={"/"+code} element={<Index />} />)}
+            {["/rooms/:city/:area","/guides","/guides/:topic","/about","/contact"].map(path=><Route key={path} path={path} element={<PublicPage />} />)}
             <Route path="/" element={<Index />} />
             <Route path="/rooms" element={<Rooms />} />
-            <Route path="/rooms/:id" element={<RoomDetail />} />
+            <Route path="/rooms/:id" element={<Listing><RoomDetail /></Listing>} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/admin" element={<AdminDashboard />} />
@@ -61,11 +65,11 @@ const App = () => (
             <Route path="/roommates/browse" element={<FindRoommatePage />} />
             <Route path="/roommates/new" element={<CreateRoommateListingPage />} />
             <Route path="/roommates/my" element={<MyRoommateDashboardPage />} />
-            <Route path="/roommates/:id" element={<RoommateDetailPage />} />
+            <Route path="/roommates/:id" element={<Listing><RoommateDetailPage /></Listing>} />
             <Route path="/roommates/:id/edit" element={<CreateRoommateListingPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
-          </Routes>
+          </Routes></Suspense></Discovery>
         </BrowserRouter>
         </NotificationsProvider>
       </AuthProvider>

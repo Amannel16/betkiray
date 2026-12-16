@@ -193,6 +193,19 @@ model UserRole {
   @@map("user_roles")
 }
 
+model SeoPage {
+  path String @id
+  title String
+  titleKey String @unique
+  description String
+  intro String
+  image String
+  indexed Boolean
+  sitemap Boolean
+
+  @@map("seo_pages")
+}
+
 model Room {
   id                String         @id @default(uuid()) @db.Uuid
   title             String

@@ -96,7 +96,7 @@ export const RoommateListingCard: React.FC<RoommateListingCardProps> = ({
     <Card className="group overflow-hidden rounded-2xl border-border bg-card hover:shadow-lg transition-all duration-300 flex flex-col h-full hover:border-primary/40">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <img
-          src={coverImage}
+          src={coverImage} width={640} height={400} decoding="async"
           alt={listing.title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"

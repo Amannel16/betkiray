@@ -30,7 +30,10 @@ const LanguageSwitcher = ({ variant = "ghost", compact = false }: Props) => {
         {SUPPORTED_LANGUAGES.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
-            onClick={() => i18n.changeLanguage(lang.code)}
+            onClick={() => {
+              if (/^\/(am|om|ti|sid)?$/.test(location.pathname)) location.assign((lang.code === "en" ? "/" : "/"+lang.code)+location.search);
+              else void i18n.changeLanguage(lang.code);
+            }}
             className={i18n.language === lang.code ? "bg-accent" : ""}
           >
             <span className="flex flex-col">

@@ -5,6 +5,7 @@ import { DEFAULT_ROOM_IMAGES, getDefaultImageFor } from "@yegnabet/shared";
 export { DEFAULT_ROOM_IMAGES, getDefaultImageFor };
 
 export interface RoomExtras {
+  videoUrl?: string | null;
   isFeatured?: boolean;
   latitude?: number | null;
   longitude?: number | null;
@@ -67,6 +68,7 @@ export async function fetchApprovedRooms(
       status: r.status,
       createdAt: r.createdAt,
       isFeatured: Boolean(r.isFeatured),
+      videoUrl: r.videoUrl ?? null,
       latitude: r.latitude ?? null,
       longitude: r.longitude ?? null,
     }));
@@ -105,6 +107,7 @@ export async function fetchRoomById(id: string): Promise<RoomWithContact | null>
       status: r.status,
       createdAt: r.createdAt,
       isFeatured: Boolean(r.isFeatured),
+      videoUrl: r.videoUrl ?? null,
       latitude: r.latitude ?? null,
       longitude: r.longitude ?? null,
       ownerPhone: r.ownerPhone ?? null,

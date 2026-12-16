@@ -41,13 +41,13 @@ RUN npm ci --omit=dev
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/packages/i18n/dist ./packages/i18n/dist
 COPY --from=builder /app/packages/i18n/src/locales ./packages/i18n/dist/locales
-COPY --from=builder /app/apps/api/dist ./apps/api/dist
+COPY --from=builder /app/apps/api/src ./apps/api/src
 COPY --from=builder /app/apps/api/prisma ./apps/api/prisma
-COPY --from=builder /app/apps/api/node_modules/.prisma ./apps/api/node_modules/.prisma
+RUN cd apps/api && npx prisma generate
 
 WORKDIR /app/apps/api
 
 EXPOSE 4000
 
-CMD ["node", "dist/server.js"]
+CMD ["node", "src/server.js"]
 

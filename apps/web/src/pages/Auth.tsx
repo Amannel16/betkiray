@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { useState, useEffect } from "react";
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
 import Header from "@/components/layout/Header";
@@ -133,6 +134,7 @@ const Auth = () => {
         }
       } else {
         const { error } = await signUp(email, password, name, role, phone.trim() || undefined, referralCode || undefined);
+        if (!error) track("sign_up");
         if (error) {
           if (error.message.includes("already registered")) {
             toast({

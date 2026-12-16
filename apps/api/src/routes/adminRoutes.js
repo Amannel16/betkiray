@@ -40,6 +40,14 @@ const validate_js_1 = require("../middleware/validate.js");
 const shared_1 = require("@yegnabet/shared");
 const router = (0, express_1.Router)();
 router.use(auth_js_1.authenticate, (0, auth_js_1.requireRole)(shared_1.AppRole.ADMIN));
+router.get("/seo", async (req,res,next)=>{
+    try {
+        const row=await require("../db/prisma.js").prisma.seoPage.findUnique({where:{path:String(req.query.path)}});
+        if(row) delete row.titleKey;
+        res.json(row);
+    } catch(e) {next(e);}
+});
+router.put("/seo", require("../services/discovery.js").save);
 router.get("/stats", adminController.getPlatformStats);
 router.get("/users", adminController.getUsers);
 router.get("/rooms", adminController.getRooms);

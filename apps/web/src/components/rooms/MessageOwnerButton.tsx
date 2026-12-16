@@ -40,7 +40,7 @@ const MessageOwnerButton = ({ roomId, ownerId }: Props) => {
   };
 
   return (
-    <Button variant="outline" size="lg" className="w-full gap-2" onClick={start} disabled={loading}>
+    <Button variant="outline" size="lg" className="w-full gap-2" data-event="contact_owner" onClick={start} disabled={loading}>
       <MessageSquare className="w-4 h-4" />
       {loading ? "Opening chat..." : "Message owner"}
     </Button>

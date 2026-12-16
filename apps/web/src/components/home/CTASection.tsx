@@ -27,7 +27,7 @@ const CTASection = () => {
             </h2>
 
             <p className="text-lg text-primary-foreground/80 mb-8">
-              {t("cta.subtitle")}
+              {t("how.step2Desc")}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -40,13 +40,13 @@ const CTASection = () => {
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <Link to="/how-it-works">
+              <Link to="/guides/owners">
                 <Button 
                   variant="outline" 
                   size="xl"
                   className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
                 >
-                  {t("cta.learnMore")}
+                  {t("cta.badge")} · {t("how.title")}
                 </Button>
               </Link>
             </div>

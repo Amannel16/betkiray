@@ -1,3 +1,4 @@
+import SeoEditor from "@/components/admin/SeoEditor";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -55,7 +56,7 @@ const AdminDashboard = () => {
         </div>
 
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="bg-card border border-border">
+          <TabsList className="bg-card border border-border flex-wrap h-auto">
             <TabsTrigger value="overview" className="gap-2">
               <LayoutDashboard className="w-4 h-4" />
               Overview
@@ -80,7 +81,8 @@ const AdminDashboard = () => {
               <Flag className="w-4 h-4" />
               Reports
             </TabsTrigger>
-          </TabsList>
+          <TabsTrigger value="seo">SEO</TabsTrigger></TabsList>
+          <TabsContent value="seo"><SeoEditor /></TabsContent>
 
           <TabsContent value="overview">
             <AdminStats />

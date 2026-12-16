@@ -18,13 +18,10 @@ RUN npm run build:shared
 RUN npm run build:i18n
 RUN cd apps/web && npm run build
 
-# Stage 2: Serve with Nginx
-FROM nginx:alpine AS runner
-
-COPY --from=builder /app/apps/web/dist /usr/share/nginx/html
-COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
-
+FROM node:20-alpine AS runner
+WORKDIR /app
+COPY --from=builder /app/apps/web/dist ./dist
+COPY --from=builder /app/apps/web/seo ./seo
+COPY --from=builder /app/apps/web/src/i18n/locales ./src/i18n/locales
 EXPOSE 8080
-
-CMD ["nginx", "-g", "daemon off;"]
-
+CMD ["node","seo/server.mjs"]

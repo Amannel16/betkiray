@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -47,6 +48,7 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
   const [maxPrice, setMaxPrice] = useState<string>("");
 
   const handleSearch = () => {
+    track("search");
     if (activeTab === "roommates") {
       navigate(`/roommates${city && city !== "any" ? `?city=${encodeURIComponent(city)}` : ""}`);
       return;

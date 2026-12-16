@@ -4,7 +4,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileNav from "@/components/layout/MobileNav";
 import { fetchRoomById, type RoomWithContact } from "@/lib/rooms";
-import { useSeo } from "@/lib/seo";
 import { useFavorites } from "@/hooks/useFavorites";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -66,12 +65,6 @@ const RoomDetail = () => {
 
   const isLiked = room ? isFavorite(room.id) : false;
 
-  useSeo({
-    title: room?.title,
-    description: room?.shortDescription || room?.description,
-    image: room?.images[0]?.url,
-    url: window.location.href,
-  });
 
   useEffect(() => {
     if (!id) return;
@@ -163,8 +156,7 @@ const RoomDetail = () => {
           </div>
 
           <div className="relative aspect-[16/9] md:aspect-[21/9] max-h-[600px]">
-            <img
-              src={room.images[currentImageIndex]?.url}
+            <img width={960} height={600} src={room.images[currentImageIndex]?.url}
               alt={room.images[currentImageIndex]?.description}
               className="w-full h-full object-cover"
             />
@@ -403,7 +395,7 @@ const RoomDetail = () => {
 
                   {room.isAvailable ? (
                     room.ownerPhone ? (
-                      <a href={`tel:${room.ownerPhone}`}>
+                      <a data-event="contact_owner" href={`tel:${room.ownerPhone}`}>
                         <Button variant="hero" size="lg" className="w-full">
                           <Phone className="w-4 h-4" />
                           Call Owner
@@ -446,7 +438,7 @@ const RoomDetail = () => {
                   <div className="space-y-2 text-sm">
                     {room.ownerPhone ? (
                       <a
-                        href={`tel:${room.ownerPhone}`}
+                        data-event="contact_owner" href={`tel:${room.ownerPhone}`}
                         className="flex items-center gap-2 text-foreground hover:text-primary transition-colors"
                       >
                         <Phone className="w-4 h-4 text-primary" />

@@ -110,7 +110,10 @@ function content(path,c) {
       section("How do I compare locations?",(areas.length?"Listings cover "+areas.join(", ")+". ":"")+"Check travel time from "+location+" to your daily destination at the hours you expect to travel.")+cards(rows)+link("/guides","Plan a viewing");
   } else if(lang==="en") {
     const sample=c.items.filter(x=>x.kind===kind && (path!=="/guides/addis-ababa"||x.city==="Addis Ababa")).slice(0,5);
-    if(path==="/") extra+=section("How do I find affordable rooms in Addis Ababa?","Choose Addis Ababa in room search, set a maximum monthly rent and compare utilities and transport before booking a viewing.")+contact;
+    if(path==="/") {
+      const affordable = section("How do I find affordable rooms in Addis Ababa?","Choose Addis Ababa in room search, set a maximum monthly rent and compare utilities and transport before booking a viewing.");
+      extra += '<div class="rental-answers"><div>'+affordable+'</div><div>'+contact+'</div></div>';
+    }
     if(path==="/roommates") extra+=link("/roommates/browse","Browse available roommate listings");
     if(path==="/guides") extra+=guideLinks;
     if(path==="/contact" && /^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(process.env.PUBLIC_SUPPORT_EMAIL||""))
@@ -136,13 +139,13 @@ export function documentFor(path,c,origin) {
   if(!page) return {status:privatePage(path)?200:404,lang:"en",index:false,head:'<title>Betkiray</title><meta name="robots" content="noindex,nofollow">',body:"",extra:""};
   const {lang,article,entity,description,group,index}=page;
   const title=page.title+" | Betkiray", url=origin+path;
-  const image=page.image?new URL(page.image,origin).href:origin+"/brand.svg";
+  const image=page.image?new URL(page.image,origin).href:origin+"/BetKiray-Logo.png";
   const crumbs=[["/","Betkiray"]];
   const parent="/"+path.split("/")[1];
   if(parent!==path && common[parent]) crumbs.push([parent,common[parent][0]]);
   if(path!=="/" && !group) crumbs.push([path,page.title]);
   const graph=[
-    {"@type":"Organization","@id":origin+"/#org",name:brand,url:origin+"/",logo:origin+"/brand.svg",description:about,areaServed:"Ethiopia"},
+    {"@type":"Organization","@id":origin+"/#org",name:brand,url:origin+"/",logo:origin+"/BetKiray-Logo.png",description:about,areaServed:"Ethiopia"},
     {"@type":"WebSite","@id":origin+"/#site",name:brand,url:origin+"/",publisher:{"@id":origin+"/#org"}},
     {"@type":"WebPage",url,name:title,description,inLanguage:lang,isPartOf:{"@id":origin+"/#site"},
       mainEntity:article?{"@type":"Article",headline:page.title,description,datePublished:"2026-12-16",author:{"@id":origin+"/#org"},url}:entity},

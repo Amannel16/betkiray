@@ -46,18 +46,18 @@ function getNotifConfig(type?: string, title?: string) {
   const titleLower = (title || "").toLowerCase();
 
   if (t.includes("viewing") || titleLower.includes("viewing") || titleLower.includes("tour")) {
-    return { icon: "calendar-clock", color: "#1E88E5", bg: "#E3F2FD" };
+    return { icon: "calendar-clock", color: colors.info, bg: colors.infoLight };
   }
   if (t.includes("chat") || t.includes("message") || titleLower.includes("message")) {
-    return { icon: "message-text", color: "#00897B", bg: "#E0F2F1" };
+    return { icon: "message-text", color: colors.primary, bg: colors.primaryLight };
   }
   if (t.includes("room") || t.includes("listing") || titleLower.includes("listing") || titleLower.includes("approval")) {
-    return { icon: "home-city", color: "#F57C00", bg: "#FFF3E0" };
+    return { icon: "home-city", color: colors.primaryDark, bg: colors.accentLight };
   }
   if (t.includes("admin") || t.includes("report") || titleLower.includes("report")) {
-    return { icon: "shield-alert", color: "#E53935", bg: "#FFEBEE" };
+    return { icon: "shield-alert", color: colors.danger, bg: colors.dangerLight };
   }
-  return { icon: "bell-ring", color: colors.primary, bg: "#FFF3EA" };
+  return { icon: "bell-ring", color: colors.primary, bg: colors.primaryLight };
 }
 
 const NotificationsScreen: React.FC = () => {
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     width: 88,
     height: 88,
     borderRadius: 44,
-    backgroundColor: "#FFF3EA",
+    backgroundColor: colors.primaryLight,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 16,
@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   unreadBadgeText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 11,
     fontWeight: "700",
   },
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#FFF3EA",
+    backgroundColor: colors.primaryLight,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 6,
     borderRadius: 20,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -326,14 +326,14 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   filterChipTextActive: {
-    color: "#fff",
+    color: colors.white,
     fontWeight: "700",
   },
   card: {
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 12,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     padding: 14,
     borderRadius: 14,
     marginBottom: 10,
@@ -343,7 +343,7 @@ const styles = StyleSheet.create({
   },
   unreadCard: {
     borderColor: colors.primary,
-    backgroundColor: "#FFFBF7",
+    backgroundColor: colors.bg,
   },
   iconBox: {
     width: 40,

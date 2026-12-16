@@ -137,7 +137,7 @@ export const AdminRoommatesScreen: React.FC = () => {
                   style={[styles.btn, styles.approveBtn]}
                   onPress={() => handleApprove(item)}
                 >
-                  <MaterialCommunityIcons name="check" size={16} color="#fff" />
+                  <MaterialCommunityIcons name="check" size={16} color={colors.white} />
                   <Text style={styles.approveText}>Approve</Text>
                 </TouchableOpacity>
               </View>
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
   approveBtn: {
     backgroundColor: colors.success,
   },
-  approveText: { fontSize: 12, fontWeight: "700", color: "#fff" },
+  approveText: { fontSize: 12, fontWeight: "700", color: colors.white },
   center: { alignItems: "center", justifyContent: "center", paddingVertical: 50 },
   emptyTitle: { ...designSystem.typography.h3, marginTop: 10 },
   emptySub: { ...designSystem.typography.caption, marginTop: 4 },

@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   floatingText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 13,
     fontWeight: "600",
   },
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   compareBtnText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 12,
     fontWeight: "700",
   },

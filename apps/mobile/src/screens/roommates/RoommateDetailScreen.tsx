@@ -161,13 +161,13 @@ export const RoommateDetailScreen: React.FC = () => {
           <Image source={{ uri: coverImage }} style={styles.heroImage} resizeMode="cover" />
           <View style={styles.heroActions}>
             <TouchableOpacity style={styles.circleBtn} onPress={handleShare}>
-              <MaterialCommunityIcons name="share-variant" size={20} color="#fff" />
+              <MaterialCommunityIcons name="share-variant" size={20} color={colors.white} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.circleBtn} onPress={handleSaveToggle}>
               <MaterialCommunityIcons
                 name={isSaved ? "heart" : "heart-outline"}
                 size={20}
-                color={isSaved ? colors.danger : "#fff"}
+                color={isSaved ? colors.danger : colors.white}
               />
             </TouchableOpacity>
           </View>
@@ -359,7 +359,7 @@ export const RoommateDetailScreen: React.FC = () => {
               setModalVisible(true);
             }}
           >
-            <MaterialCommunityIcons name="send" size={18} color="#fff" />
+            <MaterialCommunityIcons name="send" size={18} color={colors.white} />
             <Text style={styles.applyButtonText}>
               {isOffering ? t("roommates.detail.applyNow", "Apply to Share Room") : t("roommates.detail.connectRoommate", "Connect as Roommate")}
             </Text>
@@ -369,7 +369,7 @@ export const RoommateDetailScreen: React.FC = () => {
             style={[styles.applyButton, { backgroundColor: colors.text }]}
             onPress={() => navigation.navigate("MyRoommates")}
           >
-            <MaterialCommunityIcons name="cog" size={18} color="#fff" />
+            <MaterialCommunityIcons name="cog" size={18} color={colors.white} />
             <Text style={styles.applyButtonText}>{t("nav.myRoommates", "Manage in My Roommates Hub")}</Text>
           </TouchableOpacity>
         )}
@@ -415,7 +415,7 @@ export const RoommateDetailScreen: React.FC = () => {
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
-                  <ActivityIndicator color="#fff" size="small" />
+                  <ActivityIndicator color={colors.white} size="small" />
                 ) : (
                   <Text style={styles.submitBtnText}>{t("roommates.detail.submitApplication", "Submit Application")}</Text>
                 )}
@@ -499,7 +499,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: designSystem.borderRadius.sm,
   },
-  badgeText: { color: "#fff", fontSize: 11, fontWeight: "700" },
+  badgeText: { color: colors.white, fontSize: 11, fontWeight: "700" },
   title: { ...designSystem.typography.h2 },
   locationRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   locationText: { fontSize: 13, color: colors.muted, fontWeight: "600" },
@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: designSystem.borderRadius.md,
   },
-  applyButtonText: { color: "#fff", fontWeight: "800", fontSize: 15 },
+  applyButtonText: { color: colors.white, fontWeight: "800", fontSize: 15 },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   modalOverlay: {
     flex: 1,
@@ -641,7 +641,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: designSystem.borderRadius.md,
   },
-  submitBtnText: { color: "#fff", fontWeight: "700" },
+  submitBtnText: { color: colors.white, fontWeight: "700" },
 });
 
 export default RoommateDetailScreen;

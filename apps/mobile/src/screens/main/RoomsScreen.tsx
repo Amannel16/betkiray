@@ -32,7 +32,7 @@ import PropertyComparisonModal from "../../components/PropertyComparisonModal";
 import PropertyMapOverlay from "../../components/PropertyMapOverlay";
 import { PropertyCardSkeleton } from "../../components/LoadingSkeleton";
 
-const logoAsset = require("../../../assets/yegnabet-logo.png");
+const logoAsset = require("../../../assets/BetKiray-Logo.png");
 
 const RoomsScreen: React.FC = () => {
   const nav = useNavigation<NativeStackNavigationProp<RoomsStackParamList>>();
@@ -296,7 +296,7 @@ const RoomsScreen: React.FC = () => {
                 </View>
 
                 <TouchableOpacity onPress={() => setFilterModalVisible(true)} style={styles.filterBtn}>
-                  <MaterialCommunityIcons name="tune-variant" size={22} color="#fff" />
+                  <MaterialCommunityIcons name="tune-variant" size={22} color={colors.white} />
                   {activeFiltersCount > 0 && (
                     <View style={styles.filterBadge}>
                       <Text style={styles.filterBadgeText}>{activeFiltersCount}</Text>
@@ -532,7 +532,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderBottomWidth: 1,
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 2,
     right: 2,
-    backgroundColor: "#E53935",
+    backgroundColor: colors.danger,
     borderRadius: 9,
     minWidth: 16,
     height: 16,
@@ -594,10 +594,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1.5,
-    borderColor: "#fff",
+    borderColor: colors.white,
   },
   notifBadgeText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 9,
     fontWeight: "800",
     textAlign: "center",
@@ -609,7 +609,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   signInText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 12,
     fontWeight: "700",
   },
@@ -629,7 +629,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: colors.border,
@@ -665,7 +665,7 @@ const styles = StyleSheet.create({
     borderColor: colors.bg,
   },
   filterBadgeText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 9,
     fontWeight: "800",
   },
@@ -677,7 +677,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -691,7 +691,7 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   categoryPillTextActive: {
-    color: "#fff",
+    color: colors.white,
   },
   nhPill: {
     flexDirection: "row",
@@ -700,7 +700,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -774,7 +774,7 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   comparisonBarText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 13,
     fontWeight: "600",
   },
@@ -785,7 +785,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   comparisonBarBtnText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 12,
     fontWeight: "700",
   },
@@ -795,7 +795,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   modalContent: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     maxHeight: "85%",
@@ -851,7 +851,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   modalChipTextActive: {
-    color: "#fff",
+    color: colors.white,
   },
   priceRow: {
     flexDirection: "row",

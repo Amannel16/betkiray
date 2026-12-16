@@ -110,7 +110,7 @@ export const CompatibilityIndicator: React.FC<CompatibilityIndicatorProps> = ({ 
           {mismatchReasons.map((warn, idx) => (
             <View key={idx} style={styles.reasonRow}>
               <MaterialCommunityIcons name="alert-circle" size={14} color={colors.warning} />
-              <Text style={[styles.reasonText, { color: colors.warning }]}>{warn}</Text>
+              <Text style={[styles.reasonText, { color: colors.warningText }]}>{warn}</Text>
             </View>
           ))}
         </View>

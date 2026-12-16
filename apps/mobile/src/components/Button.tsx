@@ -31,7 +31,9 @@ const Button: React.FC<Props> = ({
   return (
     <TouchableOpacity
       onPress={onPress}
-      activeOpacity={0.8}
+      activeOpacity={0.85}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: Boolean(disabled || loading), busy: Boolean(loading) }}
       disabled={loading || disabled}
       style={[
         styles.base,
@@ -46,7 +48,7 @@ const Button: React.FC<Props> = ({
     >
       <View style={styles.row}>
         {loading ? (
-          <ActivityIndicator color={isOutline || isGhost ? colors.primary : "#fff"} size={small ? "small" : "small"} />
+          <ActivityIndicator color={isOutline || isGhost ? colors.primary : isSecondary ? colors.text : colors.white} size={small ? "small" : "small"} />
         ) : (
           <>
             {icon}
@@ -54,7 +56,7 @@ const Button: React.FC<Props> = ({
               style={[
                 styles.text,
                 (isOutline || isGhost) && { color: colors.primary },
-                isDanger && { color: "#fff" },
+                isDanger && { color: colors.white },
                 isSecondary && { color: colors.text },
                 small && { fontSize: 13 },
               ]}
@@ -90,7 +92,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0,
   },
   outline: {
-    backgroundColor: "transparent",
+    backgroundColor: colors.card,
     borderWidth: 1.5,
     borderColor: colors.primary,
     elevation: 0,
@@ -102,7 +104,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0,
   },
   secondary: {
-    backgroundColor: colors.bg,
+    backgroundColor: colors.accent,
     borderWidth: 1,
     borderColor: colors.border,
     elevation: 0,
@@ -119,7 +121,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   text: {
-    color: "#fff",
+    color: colors.white,
     fontWeight: "700",
     fontSize: 15,
   },

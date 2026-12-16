@@ -10,19 +10,19 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-soft hover:shadow-medium hover:bg-primary/90",
+          "bg-brand-blue text-white shadow-soft hover:shadow-medium hover:bg-brand-hover",
         destructive:
           "bg-destructive text-destructive-foreground shadow-soft hover:shadow-medium hover:bg-destructive/90",
         outline:
-          "border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-foreground",
+          "border-2 border-primary text-primary bg-card hover:bg-accent hover:text-accent-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-soft hover:shadow-medium hover:bg-secondary/80",
+          "bg-secondary text-secondary-foreground shadow-soft hover:shadow-medium hover:bg-brand-orange-hover",
         ghost: 
           "hover:bg-muted hover:text-foreground",
         link: 
           "text-primary underline-offset-4 hover:underline",
         hero:
-          "bg-primary text-primary-foreground shadow-medium hover:shadow-elevated hover:scale-[1.02] text-base",
+          "bg-brand-blue text-white shadow-medium hover:bg-brand-hover hover:shadow-elevated hover:scale-[1.02] text-base",
         success:
           "bg-success text-success-foreground shadow-soft hover:shadow-medium hover:bg-success/90",
       },

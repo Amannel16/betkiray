@@ -62,12 +62,12 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: designSystem.borderRadius.md,
     borderWidth: 1,
-    borderColor: "rgba(224, 166, 47, 0.3)",
+    borderColor: colors.warning,
   },
   compactText: {
     flex: 1,
     fontSize: 11,
-    color: "#855800",
+    color: colors.warningText,
     lineHeight: 16,
   },
   banner: {

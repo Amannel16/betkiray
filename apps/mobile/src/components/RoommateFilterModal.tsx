@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   chipTextActive: {
-    color: "#fff",
+    color: colors.white,
   },
   inputWrap: {
     flexDirection: "row",
@@ -379,6 +379,6 @@ const styles = StyleSheet.create({
   applyText: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#fff",
+    color: colors.white,
   },
 });

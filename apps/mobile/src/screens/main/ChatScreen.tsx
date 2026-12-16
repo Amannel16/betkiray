@@ -90,7 +90,7 @@ export const ChatScreen: React.FC = () => {
           return (
             <View style={[styles.bubbleWrap, isMine ? styles.mineWrap : styles.otherWrap]}>
               <View style={[styles.bubble, isMine ? styles.mineBubble : styles.otherBubble]}>
-                <Text style={[styles.messageText, isMine && { color: "#fff" }]}>{item.content}</Text>
+                <Text style={[styles.messageText, isMine && { color: colors.white }]}>{item.content}</Text>
                 <Text style={[styles.timeText, isMine && { color: "rgba(255,255,255,0.7)" }]}>
                   {new Date(item.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                 </Text>
@@ -122,7 +122,7 @@ export const ChatScreen: React.FC = () => {
           disabled={!text.trim() || sendMutation.isPending}
           style={[styles.sendBtn, !text.trim() && { opacity: 0.5 }]}
         >
-          <MaterialCommunityIcons name="send" size={20} color="#fff" />
+          <MaterialCommunityIcons name="send" size={20} color={colors.white} />
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderBottomWidth: 1,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 2,
   },
   otherBubble: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
     borderBottomLeftRadius: 2,
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   inputToolbar: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     padding: 10,
     borderTopWidth: 1,
     borderColor: colors.border,

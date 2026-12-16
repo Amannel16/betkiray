@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
   searchBar: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     margin: 16,
     marginBottom: 4,
     paddingHorizontal: 12,
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     padding: 14,
     borderRadius: 14,
     marginBottom: 10,

@@ -96,7 +96,7 @@ const Profile = () => {
                     {profile.status}
                   </Badge>
                   {hasBadge && (
-                    <Badge className="bg-amber-500 hover:bg-amber-600">
+                    <Badge className="bg-brand-orange text-brand-ink hover:bg-brand-orange-hover">
                       <Award className="w-3 h-3 mr-1" /> Top Contributor
                     </Badge>
                   )}
@@ -157,9 +157,9 @@ const Profile = () => {
                   </div>
                 )}
                 {hasBadge && (
-                  <div className="flex items-center justify-between p-3 bg-amber-500/10 rounded-lg">
+                  <div className="flex items-center justify-between p-3 bg-brand-orange-light text-brand-ink rounded-lg">
                     <span className="text-sm">Top Contributor badge</span>
-                    <Award className="w-4 h-4 text-amber-500" />
+                    <Award className="w-4 h-4 text-brand-dark" />
                   </div>
                 )}
               </div>

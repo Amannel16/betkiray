@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     padding: 14,
     borderRadius: 12,
     borderWidth: 1,
@@ -141,13 +141,13 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   badgePending: {
-    backgroundColor: colors.warning,
+    backgroundColor: colors.warningText,
   },
   badgeDone: {
     backgroundColor: colors.muted,
   },
   badgeText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 10,
     fontWeight: "800",
   },

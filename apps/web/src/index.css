@@ -5,108 +5,60 @@
 
 @layer base {
   :root {
-    /* Warm, inviting color palette */
-    --background: 30 25% 98%;
-    --foreground: 220 25% 12%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 220 25% 12%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 12%;
-
-    /* Warm terracotta primary */
-    --primary: 16 70% 55%;
-    --primary-foreground: 0 0% 100%;
-
-    /* Soft cream secondary */
-    --secondary: 30 40% 96%;
-    --secondary-foreground: 220 25% 12%;
-
-    --muted: 30 20% 94%;
-    --muted-foreground: 220 10% 45%;
-
-    /* Warm coral accent */
-    --accent: 24 85% 62%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-
-    /* Success green */
-    --success: 140 45% 42%;
-    --success-foreground: 0 0% 100%;
-
-    --border: 30 20% 88%;
-    --input: 30 20% 88%;
-    --ring: 16 70% 55%;
-
+    --background: var(--brand-background-rgb);
+    --foreground: var(--brand-text-primary-rgb);
+    --card: var(--brand-surface-rgb);
+    --card-foreground: var(--brand-text-primary-rgb);
+    --popover: var(--brand-surface-rgb);
+    --popover-foreground: var(--brand-text-primary-rgb);
+    --primary: var(--brand-primary-rgb);
+    --primary-foreground: var(--brand-white-rgb);
+    --secondary: var(--brand-orange-rgb);
+    --secondary-foreground: var(--brand-text-primary-rgb);
+    --muted: var(--brand-primary-light-rgb);
+    --muted-foreground: var(--brand-text-secondary-rgb);
+    --accent: var(--brand-primary-light-rgb);
+    --accent-foreground: var(--brand-primary-dark-rgb);
+    --destructive: var(--brand-error-rgb);
+    --destructive-foreground: var(--brand-white-rgb);
+    --success: var(--brand-success-rgb);
+    --success-foreground: var(--brand-white-rgb);
+    --border: var(--brand-border-color-rgb);
+    --input: var(--brand-text-secondary-rgb);
+    --ring: var(--brand-primary-rgb);
+    --sidebar-background: var(--brand-primary-dark-rgb);
+    --sidebar-foreground: var(--brand-white-rgb);
+    --sidebar-primary: var(--brand-white-rgb);
+    --sidebar-primary-foreground: var(--brand-primary-dark-rgb);
+    --sidebar-accent: var(--brand-primary-rgb);
+    --sidebar-accent-foreground: var(--brand-white-rgb);
+    --sidebar-border: var(--brand-primary-rgb);
+    --sidebar-ring: var(--brand-orange-rgb);
     --radius: 0.75rem;
-
-    /* Custom shadows */
-    --shadow-soft: 0 2px 8px -2px hsl(220 25% 12% / 0.08), 0 4px 16px -4px hsl(220 25% 12% / 0.12);
-    --shadow-medium: 0 4px 12px -2px hsl(220 25% 12% / 0.1), 0 8px 24px -4px hsl(220 25% 12% / 0.15);
-    --shadow-elevated: 0 8px 24px -4px hsl(220 25% 12% / 0.12), 0 16px 48px -8px hsl(220 25% 12% / 0.2);
-
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(16 70% 55%) 0%, hsl(24 85% 62%) 100%);
-    --gradient-warm: linear-gradient(180deg, hsl(30 40% 98%) 0%, hsl(30 30% 95%) 100%);
-    --gradient-card-hover: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(30 20% 98%) 100%);
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 16 70% 55%;
+    --shadow-soft: 0 2px 8px rgb(23 32 51 / 0.08);
+    --shadow-medium: 0 4px 16px rgb(23 32 51 / 0.12);
+    --shadow-elevated: 0 8px 24px rgb(23 32 51 / 0.18);
+    --gradient-hero: var(--brand-primary-dark);
+    --gradient-warm: rgb(var(--muted));
   }
 
   .dark {
-    --background: 220 25% 8%;
-    --foreground: 30 15% 95%;
-
-    --card: 220 25% 12%;
-    --card-foreground: 30 15% 95%;
-
-    --popover: 220 25% 12%;
-    --popover-foreground: 30 15% 95%;
-
-    --primary: 40 92% 58%;
-    --primary-foreground: 220 55% 12%;
-
-    --secondary: 220 30% 18%;
-    --secondary-foreground: 40 30% 95%;
-
-    --muted: 220 25% 18%;
-    --muted-foreground: 220 10% 65%;
-
-    --accent: 40 92% 58%;
-    --accent-foreground: 220 55% 12%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --success: 140 45% 42%;
-    --success-foreground: 0 0% 100%;
-
-    --border: 220 25% 22%;
-    --input: 220 25% 22%;
-    --ring: 40 92% 58%;
-
-    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
-    --shadow-medium: 0 4px 12px -2px hsl(0 0% 0% / 0.4);
-    --shadow-elevated: 0 8px 24px -4px hsl(0 0% 0% / 0.5);
-
-    --sidebar-background: 220 25% 10%;
-    --sidebar-foreground: 30 15% 95%;
-    --sidebar-primary: 16 70% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 20% 15%;
-    --sidebar-accent-foreground: 30 15% 95%;
-    --sidebar-border: 220 20% 18%;
-    --sidebar-ring: 16 70% 60%;
+    color-scheme: dark;
+    --background: 15 23 42;
+    --foreground: 241 245 249;
+    --card: 23 32 51;
+    --card-foreground: 241 245 249;
+    --popover: 23 32 51;
+    --popover-foreground: 241 245 249;
+    --primary: 159 196 255;
+    --primary-foreground: 15 23 42;
+    --muted: 30 41 59;
+    --muted-foreground: 184 199 219;
+    --accent: 39 56 85;
+    --accent-foreground: 219 234 254;
+    --border: 56 73 100;
+    --input: 137 158 188;
+    --ring: 159 196 255;
   }
 }
 
@@ -147,10 +99,7 @@
   }
 
   .text-gradient {
-    background: var(--gradient-hero);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: rgb(var(--primary));
   }
 
   /* Smooth animations */
@@ -227,6 +176,39 @@
 .discovery h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.15; margin:1rem 0; font-weight:bold }
 .discovery h2 { font-size:1.35rem; font-weight:bold; margin:1.5rem 0 .5rem }
 .discovery ul { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); margin:1.5rem 0 }
-.discovery li { padding:1rem; border:1px solid hsl(var(--border)); border-radius:.75rem }
-.discovery a { color:hsl(var(--foreground)); text-decoration:underline; text-decoration-color:#e05638; text-underline-offset:4px }
+.discovery li { padding:1rem; border:1px solid rgb(var(--border)); border-radius:.75rem }
+.discovery a { color:rgb(var(--primary)); text-decoration:underline; text-decoration-color:currentColor; text-underline-offset:4px }
 .discovery p { max-width:70ch; margin:.75rem 0 }
+.discovery.discovery-supplement { margin-block: 0; padding-block: 2rem; width: 100%; }
+.discovery-supplement h2 { color: rgb(var(--primary)); }
+.discovery-supplement li { padding: 0; background: rgb(var(--card)); }
+.discovery-supplement li a {
+    display: flex;
+    min-height: 3rem;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms, color 160ms;
+}
+.discovery-supplement li a::after { content: "→" / ""; flex: none; }
+.discovery-supplement li a:hover { background: var(--brand-primary-hover); color: var(--brand-white); }
+.discovery-supplement li a:focus-visible { outline: 2px solid rgb(var(--ring)); outline-offset: 3px; }
+.discovery-supplement .rental-answers {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.discovery-supplement .rental-answers > div {
+    border: 1px solid rgb(var(--border));
+    border-inline-start: 3px solid var(--brand-orange);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: rgb(var(--card));
+}
+.discovery-supplement .rental-answers h2 { margin-top: 0; }
+.discovery-supplement .rental-answers p { margin-bottom: 0; }

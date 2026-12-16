@@ -61,7 +61,7 @@ const ProfileScreen: React.FC = () => {
             <Text style={styles.pillText}>Role: {(role ?? "renter").toUpperCase()}</Text>
           </View>
           <View style={[styles.pill, { backgroundColor: profile?.status === "approved" ? colors.successLight : colors.warningLight }]}>
-            <Text style={[styles.pillText, { color: profile?.status === "approved" ? colors.success : colors.warning }]}>
+            <Text style={[styles.pillText, { color: profile?.status === "approved" ? colors.success : colors.warningText }]}>
               Status: {profile?.status ?? "pending"}
             </Text>
           </View>
@@ -143,7 +143,7 @@ const ProfileScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 16,
     alignItems: "center",
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   menuBox: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 16,
     borderWidth: 1,

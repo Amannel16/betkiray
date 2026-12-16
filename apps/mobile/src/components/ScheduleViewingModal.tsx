@@ -121,7 +121,7 @@ export const ScheduleViewingModal: React.FC<Props> = ({
             title={loading ? "Sending Request..." : "Confirm Viewing Request"}
             onPress={handleSchedule}
             loading={loading}
-            icon={<MaterialCommunityIcons name="send" size={18} color="#fff" />}
+            icon={<MaterialCommunityIcons name="send" size={18} color={colors.white} />}
             style={{ marginTop: 16 }}
           />
         </View>
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   container: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 20,
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   chipTextActive: {
-    color: "#fff",
+    color: colors.white,
   },
   messageInput: {
     backgroundColor: colors.bg,

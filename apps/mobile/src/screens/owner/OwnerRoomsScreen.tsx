@@ -125,7 +125,7 @@ const OwnerRoomsScreen: React.FC = () => {
         <Button
           title="+ Post New Property Listing"
           onPress={() => nav.navigate("RoomForm", {})}
-          icon={<MaterialCommunityIcons name="plus-circle" size={18} color="#fff" />}
+          icon={<MaterialCommunityIcons name="plus-circle" size={18} color={colors.white} />}
         />
       </View>
 
@@ -143,15 +143,15 @@ const OwnerRoomsScreen: React.FC = () => {
                 onPress={() => setSelectedBoostRoom(item)}
                 style={[styles.actionChip, { backgroundColor: colors.gold }]}
               >
-                <MaterialCommunityIcons name="lightning-bolt" size={14} color="#fff" />
-                <Text style={styles.actionChipText}>Boost</Text>
+                <MaterialCommunityIcons name="lightning-bolt" size={14} color={colors.white} />
+                <Text style={[styles.actionChipText, { color: colors.text }]}>Boost</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
                 onPress={() => markRentedMutation.mutate({ id: item.id, isAvailable: !item.is_available })}
                 style={[styles.actionChip, { backgroundColor: item.is_available ? colors.info : colors.success }]}
               >
-                <MaterialCommunityIcons name={item.is_available ? "home-lock" : "check-circle-outline"} size={14} color="#fff" />
+                <MaterialCommunityIcons name={item.is_available ? "home-lock" : "check-circle-outline"} size={14} color={colors.white} />
                 <Text style={styles.actionChipText}>{item.is_available ? "Mark Rented" : "Mark Available"}</Text>
               </TouchableOpacity>
 
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
   },
   statBox: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     padding: 12,
     borderRadius: 12,
     alignItems: "center",
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   actionChipText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 12,
     fontWeight: "700",
   },
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   modalContent: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 20,
@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   durationTextActive: {
-    color: "#fff",
+    color: colors.white,
   },
 });
 

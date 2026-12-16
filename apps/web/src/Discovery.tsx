@@ -5,6 +5,7 @@ import Footer from "./components/layout/Footer";
 import NotFound from "./pages/NotFound";
 import { track } from "./lib/analytics";
 import i18n from "./i18n";
+import { DiscoverySupplementContext } from "./DiscoverySupplement";
 
 type Page = { body:string; extra:string; status:number; head?:string; lang:string };
 const initial = document.getElementById("public-body");
@@ -52,9 +53,13 @@ export function Discovery({children}:{children:ReactNode}) {
   },[pathname,page]);
   const standalone=/^\/(about|contact|guides)(\/|$)/.test(pathname) ||
     (/^\/(rooms|roommates)\/(?!browse$|my$|new$)/.test(pathname)&&!detail.test(pathname));
-  return <Context.Provider value={page}>{children}
-    {!standalone && page?.extra && <aside className="discovery" dangerouslySetInnerHTML={{__html:page.extra}}/>}
-  </Context.Provider>;
+  return (
+    <Context.Provider value={page}>
+      <DiscoverySupplementContext.Provider value={standalone ? "" : page?.extra ?? ""}>
+        {children}
+      </DiscoverySupplementContext.Provider>
+    </Context.Provider>
+  );
 }
 
 export function Listing({children}:{children:ReactNode}) {

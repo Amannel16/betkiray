@@ -4,13 +4,13 @@
     "slug": "betkiray",
     "version": "1.1.0",
     "orientation": "portrait",
-    "icon": "./assets/logo.png",
+    "icon": "./assets/BetKiray-Logo.png",
     "scheme": "betkiray",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/logo.png",
+      "image": "./assets/BetKiray-Logo.png",
       "resizeMode": "contain",
-      "backgroundColor": "#FFF9F5"
+      "backgroundColor": "#FFFFFF"
     },
     "newArchEnabled": true,
     "ios": {

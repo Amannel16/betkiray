@@ -108,9 +108,9 @@ const UserManagement = () => {
   const getRoleBadge = (role: AppRole) => {
     switch (role) {
       case "admin":
-        return <Badge className="bg-purple-500/10 text-purple-600 border-purple-500/20">Admin</Badge>;
+        return <Badge className="bg-brand-orange-light text-brand-ink border-brand-orange">Admin</Badge>;
       case "owner":
-        return <Badge className="bg-blue-500/10 text-blue-600 border-blue-500/20">Owner</Badge>;
+        return <Badge className="bg-accent text-accent-foreground border-primary/20">Owner</Badge>;
       case "renter":
         return <Badge className="bg-gray-500/10 text-gray-600 border-gray-500/20">Renter</Badge>;
     }

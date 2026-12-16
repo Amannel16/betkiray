@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   wrap: { padding: 16, gap: 12 },
   heading: { fontSize: 18, fontWeight: "800", color: colors.text, marginBottom: 4 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  card: { width: "48%", backgroundColor: "#fff", padding: 16, borderRadius: 12, borderWidth: 1, borderColor: colors.border, borderLeftWidth: 4 },
+  card: { width: "48%", backgroundColor: colors.white, padding: 16, borderRadius: 12, borderWidth: 1, borderColor: colors.border, borderLeftWidth: 4 },
   value: { fontSize: 26, fontWeight: "800", color: colors.text },
   label: { color: colors.muted, marginTop: 4, fontSize: 13 },
 });

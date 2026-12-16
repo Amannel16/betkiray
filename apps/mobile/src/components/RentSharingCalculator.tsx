@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   counterBtnTextActive: {
-    color: "#fff",
+    color: colors.white,
   },
   resultBox: {
     backgroundColor: colors.primaryLight,
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderColor: "rgba(217, 102, 61, 0.2)",
+    borderColor: colors.border,
   },
   miniStat: {
     flex: 1,

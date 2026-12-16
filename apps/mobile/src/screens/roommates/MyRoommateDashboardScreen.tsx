@@ -181,7 +181,7 @@ export const MyRoommateDashboardScreen: React.FC = () => {
                             color:
                               item.status === "approved"
                                 ? colors.success
-                                : colors.warning,
+                                : colors.warningText,
                           },
                         ]}
                       >
@@ -302,7 +302,7 @@ export const MyRoommateDashboardScreen: React.FC = () => {
                                   ? colors.success
                                   : item.status === "REJECTED"
                                   ? colors.danger
-                                  : colors.warning,
+                                  : colors.warningText,
                             },
                           ]}
                         >
@@ -343,7 +343,7 @@ export const MyRoommateDashboardScreen: React.FC = () => {
                             style={[styles.actionBtnSolid, { backgroundColor: colors.success }]}
                             onPress={() => handleUpdateAppStatus(item.id, "ACCEPTED")}
                           >
-                            <Text style={{ color: "#fff", fontWeight: "700", fontSize: 12 }}>
+                            <Text style={{ color: colors.white, fontWeight: "700", fontSize: 12 }}>
                               {t("roommates.applications.accept", "Accept")}
                             </Text>
                           </TouchableOpacity>
@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   signInBtnText: {
-    color: "#fff",
+    color: colors.white,
     fontWeight: "700",
   },
   createBtn: {
@@ -547,7 +547,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   createBtnText: {
-    color: "#fff",
+    color: colors.white,
     fontWeight: "700",
     fontSize: 13,
   },

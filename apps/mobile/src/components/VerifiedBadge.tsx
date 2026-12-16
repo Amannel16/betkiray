@@ -11,7 +11,7 @@ type Props = {
 export const VerifiedBadge: React.FC<Props> = ({ type = "property", small }) => {
   return (
     <View style={[styles.badge, small && styles.badgeSmall]}>
-      <MaterialCommunityIcons name="shield-check" size={small ? 12 : 14} color="#fff" />
+      <MaterialCommunityIcons name="shield-check" size={small ? 12 : 14} color={colors.white} />
       <Text style={[styles.text, small && styles.textSmall]}>
         {type === "owner" ? "Verified Owner" : "Verified"}
       </Text>
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   text: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 11,
     fontWeight: "700",
   },

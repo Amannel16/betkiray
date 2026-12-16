@@ -63,7 +63,7 @@ export const PropertyMapOverlay: React.FC<Props> = ({
                 <MaterialCommunityIcons
                   name="home-variant"
                   size={14}
-                  color={isSelected ? "#fff" : colors.primary}
+                  color={isSelected ? colors.white : colors.primary}
                 />
                 <Text style={[styles.markerPrice, isSelected && styles.markerPriceSelected]}>
                   {Math.round(Number(room.price) / 1000)}k ETB
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   },
   mapCanvas: {
     flex: 1,
-    backgroundColor: "#E8EFE9",
+    backgroundColor: colors.primaryLight,
     position: "relative",
   },
   mapHeader: {
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   },
   closeBtn: {
     padding: 6,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderRadius: 20,
   },
   markersContainer: {
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 16,
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     color: colors.primary,
   },
   markerPriceSelected: {
-    color: "#fff",
+    color: colors.white,
   },
   bottomCardContainer: {
     paddingVertical: 12,

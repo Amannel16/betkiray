@@ -44,7 +44,7 @@ const SignUpScreen: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
           <View style={styles.roleRow}>
             {(["renter", "owner"] as Role[]).map((r) => (
               <TouchableOpacity key={r} onPress={() => setRole(r)} style={[styles.roleChip, role === r && styles.roleChipActive]}>
-                <Text style={[styles.roleText, role === r && { color: "#fff" }]}>{r === "renter" ? "Rent a room" : "List rooms"}</Text>
+                <Text style={[styles.roleText, role === r && { color: colors.white }]}>{r === "renter" ? "Rent a room" : "List rooms"}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -60,10 +60,10 @@ const SignUpScreen: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
 const styles = StyleSheet.create({
   wrap: { padding: 24, gap: 16, backgroundColor: colors.bg, flexGrow: 1 },
   title: { fontSize: 28, fontWeight: "800", color: colors.primary, textAlign: "center", marginTop: 20 },
-  card: { backgroundColor: "#fff", padding: 20, borderRadius: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
+  card: { backgroundColor: colors.white, padding: 20, borderRadius: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
   label: { fontSize: 13, color: colors.text, fontWeight: "600" },
   roleRow: { flexDirection: "row", gap: 8 },
-  roleChip: { flex: 1, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 12, alignItems: "center", backgroundColor: "#fff" },
+  roleChip: { flex: 1, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 12, alignItems: "center", backgroundColor: colors.white },
   roleChipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   roleText: { fontWeight: "600", color: colors.text },
   link: { color: colors.primary, textAlign: "center", marginTop: 8, fontWeight: "600" },

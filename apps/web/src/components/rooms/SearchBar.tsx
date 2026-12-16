@@ -93,7 +93,7 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
             className={cn(
               "flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200",
               activeTab === "rooms"
-                ? "bg-primary text-white shadow-xs"
+                ? "bg-brand-blue text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -106,7 +106,7 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
             className={cn(
               "flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200",
               activeTab === "roommates"
-                ? "bg-primary text-white shadow-xs"
+                ? "bg-brand-blue text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -124,7 +124,7 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
                 {t("search.location", "Where")}
               </label>
               <Select value={city} onValueChange={setCity}>
-                <SelectTrigger className="border-0 p-0 h-auto text-foreground font-semibold focus:ring-0 shadow-none text-sm sm:text-base">
+                <SelectTrigger className="border-0 p-0 h-auto text-foreground font-semibold shadow-none text-sm sm:text-base">
                   <SelectValue placeholder={t("search.selectCity", "Addis Ababa, Hawassa...")} />
                 </SelectTrigger>
                 <SelectContent className="rounded-xl shadow-lg border-border max-h-72">
@@ -149,7 +149,7 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
                   placeholder="e.g. 10,000 ETB"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(e.target.value)}
-                  className="border-0 p-0 h-auto text-foreground font-semibold focus-visible:ring-0 shadow-none text-sm sm:text-base placeholder:text-muted-foreground/60"
+                  className="border-0 p-0 h-auto text-foreground font-semibold shadow-none text-sm sm:text-base placeholder:text-muted-foreground/60"
                 />
                 <span className="text-xs font-bold text-muted-foreground shrink-0 bg-muted px-2 py-0.5 rounded-md">
                   ETB
@@ -165,7 +165,7 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
                 </label>
                 {activeTab === "rooms" ? (
                   <Select value={propertyType} onValueChange={setPropertyType}>
-                    <SelectTrigger className="border-0 p-0 h-auto text-foreground font-semibold focus:ring-0 shadow-none text-sm sm:text-base truncate">
+                    <SelectTrigger className="border-0 p-0 h-auto text-foreground font-semibold shadow-none text-sm sm:text-base truncate">
                       <SelectValue placeholder="All Property Types" />
                     </SelectTrigger>
                     <SelectContent className="rounded-xl shadow-lg border-border">
@@ -187,7 +187,8 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
               <Button
                 size="lg"
                 onClick={handleSearch}
-                className="rounded-2xl bg-gradient-to-r from-[#E05638] to-[#FF5A5F] hover:opacity-95 text-white font-bold px-5 sm:px-6 shadow-md transition-all shrink-0 hover:scale-[1.02] active:scale-[0.98]"
+                aria-label={t("search.search", "Search")}
+                className="rounded-2xl bg-brand-blue hover:bg-brand-hover text-white font-bold px-5 sm:px-6 shadow-md transition-all shrink-0 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Search className="w-4 h-4 sm:mr-1.5" />
                 <span className="hidden sm:inline">{t("search.search", "Search")}</span>
@@ -198,8 +199,8 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
 
         {/* Quick Filter Chips (Airbnb / Booking style) */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
-          <span className="text-white/80 font-medium mr-1 hidden sm:inline flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-amber-300" /> Popular:
+          <span className="text-foreground font-medium mr-1 hidden sm:inline flex items-center gap-1">
+            <Sparkles className="w-3 h-3 text-primary" /> Popular:
           </span>
           {POPULAR_AREAS.map((area) => (
             <button
@@ -209,8 +210,8 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
               className={cn(
                 "px-3 py-1 rounded-full backdrop-blur-md transition-all text-xs font-semibold",
                 city === area
-                  ? "bg-white text-foreground shadow-xs font-bold"
-                  : "bg-white/20 text-white hover:bg-white/30 border border-white/20"
+                  ? "bg-brand-orange-light text-brand-ink shadow-xs font-bold"
+                  : "bg-card text-primary hover:bg-accent border border-border"
               )}
             >
               {area}
@@ -219,7 +220,7 @@ const SearchBar = ({ onSearch, variant = "compact" }: SearchBarProps) => {
           <button
             type="button"
             onClick={() => handleQuickChipClick({ maxPrice: "10000" })}
-            className="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white border border-white/20 backdrop-blur-md transition-all text-xs font-semibold"
+            className="px-3 py-1 rounded-full bg-card hover:bg-accent text-primary border border-border backdrop-blur-md transition-all text-xs font-semibold"
           >
             Under 10,000 ETB
           </button>

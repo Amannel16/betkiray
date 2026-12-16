@@ -40,8 +40,8 @@ export const RoomCard: React.FC<Props> = ({
         <View style={styles.badgeRow}>
           {isBoosted && (
             <View style={styles.boostBadge}>
-              <MaterialCommunityIcons name="lightning-bolt" size={12} color="#fff" />
-              <Text style={styles.badgeText}>FEATURED</Text>
+              <MaterialCommunityIcons name="lightning-bolt" size={12} color={colors.white} />
+              <Text style={[styles.badgeText, { color: colors.text }]}>FEATURED</Text>
             </View>
           )}
           {statusBadge && (
@@ -68,7 +68,7 @@ export const RoomCard: React.FC<Props> = ({
               <MaterialCommunityIcons
                 name={isFavorite ? "heart" : "heart-outline"}
                 size={18}
-                color={isFavorite ? colors.primary : "#fff"}
+                color={isFavorite ? colors.primary : colors.white}
               />
             </TouchableOpacity>
           )}
@@ -80,7 +80,7 @@ export const RoomCard: React.FC<Props> = ({
               <MaterialCommunityIcons
                 name="swap-horizontal"
                 size={18}
-                color={isCompared ? "#fff" : "#fff"}
+                color={isCompared ? colors.white : colors.white}
               />
             </TouchableOpacity>
           )}
@@ -89,7 +89,7 @@ export const RoomCard: React.FC<Props> = ({
         {/* Photo Count Badge */}
         {images.length > 1 && (
           <View style={styles.photoCountBadge}>
-            <MaterialCommunityIcons name="camera" size={12} color="#fff" />
+            <MaterialCommunityIcons name="camera" size={12} color={colors.white} />
             <Text style={styles.photoCountText}>{images.length}</Text>
           </View>
         )}
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     elevation: 3,
-    shadowColor: "#1F1B18",
+    shadowColor: colors.text,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 6,
@@ -184,9 +184,9 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   badgeOk: { backgroundColor: colors.success },
-  badgePending: { backgroundColor: colors.warning },
+  badgePending: { backgroundColor: colors.warningText },
   badgeReject: { backgroundColor: colors.danger },
-  badgeText: { color: "#fff", fontSize: 10, fontWeight: "800", letterSpacing: 0.5 },
+  badgeText: { color: colors.white, fontSize: 10, fontWeight: "800", letterSpacing: 0.5 },
   topRightActions: {
     position: "absolute",
     top: 10,
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   photoCountText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 11,
     fontWeight: "700",
   },

@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderRadius: 14,
     padding: 16,
     marginBottom: 12,
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   statusText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 10,
     fontWeight: "800",
   },

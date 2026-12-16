@@ -47,7 +47,7 @@ const AdminDashboard = () => {
       
       <main className="container py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-display font-bold text-foreground">
+          <h1 className="text-3xl font-display font-bold text-primary">
             Admin Dashboard
           </h1>
           <p className="text-muted-foreground mt-1">
@@ -56,32 +56,32 @@ const AdminDashboard = () => {
         </div>
 
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="bg-card border border-border flex-wrap h-auto">
-            <TabsTrigger value="overview" className="gap-2">
+          <TabsList className="bg-sidebar text-sidebar-foreground border border-sidebar-border flex-wrap h-auto">
+            <TabsTrigger value="overview" className="gap-2 data-[state=active]:bg-brand-orange-light data-[state=active]:text-brand-ink">
               <LayoutDashboard className="w-4 h-4" />
               Overview
             </TabsTrigger>
-            <TabsTrigger value="users" className="gap-2">
+            <TabsTrigger value="users" className="gap-2 data-[state=active]:bg-brand-orange-light data-[state=active]:text-brand-ink">
               <Users className="w-4 h-4" />
               Users
             </TabsTrigger>
-            <TabsTrigger value="rooms" className="gap-2">
+            <TabsTrigger value="rooms" className="gap-2 data-[state=active]:bg-brand-orange-light data-[state=active]:text-brand-ink">
               <Home className="w-4 h-4" />
               Rooms
             </TabsTrigger>
-            <TabsTrigger value="roommates" className="gap-2">
+            <TabsTrigger value="roommates" className="gap-2 data-[state=active]:bg-brand-orange-light data-[state=active]:text-brand-ink">
               <Users className="w-4 h-4" />
               Roommates
             </TabsTrigger>
-            <TabsTrigger value="referrals" className="gap-2">
+            <TabsTrigger value="referrals" className="gap-2 data-[state=active]:bg-brand-orange-light data-[state=active]:text-brand-ink">
               <Gift className="w-4 h-4" />
               Referrals
             </TabsTrigger>
-            <TabsTrigger value="reports" className="gap-2">
+            <TabsTrigger value="reports" className="gap-2 data-[state=active]:bg-brand-orange-light data-[state=active]:text-brand-ink">
               <Flag className="w-4 h-4" />
               Reports
             </TabsTrigger>
-          <TabsTrigger value="seo">SEO</TabsTrigger></TabsList>
+          <TabsTrigger className="data-[state=active]:bg-brand-orange-light data-[state=active]:text-brand-ink" value="seo">SEO</TabsTrigger></TabsList>
           <TabsContent value="seo"><SeoEditor /></TabsContent>
 
           <TabsContent value="overview">

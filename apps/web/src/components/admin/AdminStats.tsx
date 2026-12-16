@@ -117,14 +117,14 @@ const AdminStats = () => {
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-green-500" />
+                <div className="w-3 h-3 rounded-full bg-success" />
                 <span className="text-sm text-muted-foreground">Approved</span>
               </div>
               <span className="font-medium">{stats?.userStats.approved || 0}</span>
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500" />
+                <div className="w-3 h-3 rounded-full bg-destructive" />
                 <span className="text-sm text-muted-foreground">Rejected</span>
               </div>
               <span className="font-medium">{stats?.userStats.rejected || 0}</span>
@@ -145,14 +145,14 @@ const AdminStats = () => {
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-green-500" />
+                <div className="w-3 h-3 rounded-full bg-success" />
                 <span className="text-sm text-muted-foreground">Approved</span>
               </div>
               <span className="font-medium">{stats?.roomStats.approved || 0}</span>
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-blue-500" />
+                <div className="w-3 h-3 rounded-full bg-brand-blue" />
                 <span className="text-sm text-muted-foreground">Available</span>
               </div>
               <span className="font-medium">{stats?.roomStats.available || 0}</span>

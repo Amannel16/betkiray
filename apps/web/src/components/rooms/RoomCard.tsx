@@ -76,7 +76,7 @@ const RoomCard = ({ room }: RoomCardProps) => {
 
             {/* Featured / Boosted Pill */}
             {room.isFeatured && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/95 text-white shadow-xs backdrop-blur-md">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-orange text-brand-ink shadow-xs backdrop-blur-md">
                 <Sparkles className="w-3 h-3" />
                 <span>Featured</span>
               </span>

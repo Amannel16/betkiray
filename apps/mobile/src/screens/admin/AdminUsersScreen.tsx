@@ -73,13 +73,13 @@ const AdminUsersScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  card: { backgroundColor: "#fff", padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border, marginBottom: 10, gap: 4 },
+  card: { backgroundColor: colors.white, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border, marginBottom: 10, gap: 4 },
   name: { fontWeight: "700", color: colors.text, fontSize: 15 },
   muted: { color: colors.muted, fontSize: 13 },
   row: { flexDirection: "row", marginTop: 6 },
   pill: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999 },
-  pillOk: { backgroundColor: colors.success }, pillPending: { backgroundColor: colors.warning }, pillReject: { backgroundColor: colors.danger },
-  pillText: { color: "#fff", fontSize: 11, fontWeight: "700", textTransform: "uppercase" },
+  pillOk: { backgroundColor: colors.success }, pillPending: { backgroundColor: colors.warningText }, pillReject: { backgroundColor: colors.danger },
+  pillText: { color: colors.white, fontSize: 11, fontWeight: "700", textTransform: "uppercase" },
   actions: { flexDirection: "row", gap: 8, marginTop: 8 },
   empty: { textAlign: "center", color: colors.muted, marginTop: 40 },
 });

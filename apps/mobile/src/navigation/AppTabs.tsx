@@ -31,7 +31,7 @@ import { useTranslation } from "react-i18next";
 
 const headerStyle = {
   headerStyle: { backgroundColor: colors.primary },
-  headerTintColor: "#fff",
+  headerTintColor: colors.white,
   headerTitleStyle: { fontWeight: "700" as const },
 };
 
@@ -83,6 +83,7 @@ const AdminStack = () => (
       tabBarShowLabel: false,
       tabBarLabel: () => null,
       tabBarActiveTintColor: colors.primary,
+      tabBarActiveBackgroundColor: colors.accentLight,
       tabBarInactiveTintColor: colors.muted,
       tabBarStyle: {
         height: 56,
@@ -94,10 +95,10 @@ const AdminStack = () => (
       },
       tabBarIcon: ({ color, focused }) => {
         const map: Record<string, any> = {
-          Stats: focused ? "chart-box" : "chart-box-outline",
-          Users: focused ? "account-group" : "account-group-outline",
-          Listings: focused ? "home-city" : "home-city-outline",
-          Reports: focused ? "flag" : "flag-outline",
+          AdminStats: focused ? "chart-box" : "chart-box-outline",
+          AdminUsers: focused ? "account-group" : "account-group-outline",
+          AdminRooms: focused ? "home-city" : "home-city-outline",
+          AdminReports: focused ? "flag" : "flag-outline",
         };
         return <MaterialCommunityIcons name={map[route.name] ?? "shield"} size={24} color={color} />;
       },
@@ -125,6 +126,7 @@ const AppTabs: React.FC = () => {
         tabBarShowLabel: false,
         tabBarLabel: () => null,
         tabBarActiveTintColor: colors.primary,
+        tabBarActiveBackgroundColor: colors.accentLight,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
           height: 60,
@@ -189,7 +191,7 @@ const RootNavigator = () => {
           headerShown: true,
           title: "Sign In to Betkiray",
           headerStyle: { backgroundColor: colors.primary },
-          headerTintColor: "#fff",
+          headerTintColor: colors.white,
           headerTitleStyle: { fontWeight: "700" },
         }}
       />

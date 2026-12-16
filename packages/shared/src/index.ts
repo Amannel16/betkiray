@@ -13,3 +13,4 @@ export * from "./schemas/notification.js";
 export * from "./schemas/roommate.js";
 export * from "./schemas/upload.js";
 
+export * from "./brand.js";

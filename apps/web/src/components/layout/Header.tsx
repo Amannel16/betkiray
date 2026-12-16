@@ -80,10 +80,11 @@ const Header = () => {
               <Link
                 key={link.href}
                 to={link.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
                   active
-                    ? "bg-card text-foreground font-semibold shadow-xs"
+                    ? "bg-card text-primary font-semibold ring-1 ring-brand-orange shadow-xs"
                     : "text-muted-foreground hover:text-foreground hover:bg-card/50"
                 )}
               >
@@ -99,7 +100,7 @@ const Header = () => {
               className={cn(
                 "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
                 isActive("/owner")
-                  ? "bg-card text-foreground font-semibold shadow-xs"
+                  ? "bg-card text-primary font-semibold ring-1 ring-brand-orange shadow-xs"
                   : "text-muted-foreground hover:text-foreground hover:bg-card/50"
               )}
             >
@@ -114,11 +115,11 @@ const Header = () => {
               className={cn(
                 "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
                 isActive("/admin")
-                  ? "bg-card text-foreground font-semibold shadow-xs"
+                  ? "bg-card text-primary font-semibold ring-1 ring-brand-orange shadow-xs"
                   : "text-muted-foreground hover:text-foreground hover:bg-card/50"
               )}
             >
-              <Shield className="w-4 h-4 text-amber-500" />
+              <Shield className="w-4 h-4 text-primary" />
               <span>{t("nav.admin", "Admin")}</span>
             </Link>
           )}
@@ -172,12 +173,12 @@ const Header = () => {
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="rounded-lg">
                     <Link to="/favorites" className="cursor-pointer">
-                      <Sparkles className="w-4 h-4 mr-2 text-amber-500" /> {t("nav.favorites", "Saved Favorites")}
+                      <Sparkles className="w-4 h-4 mr-2 text-primary" /> {t("nav.favorites", "Saved Favorites")}
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="rounded-lg">
                     <Link to="/messages" className="cursor-pointer">
-                      <MessageSquare className="w-4 h-4 mr-2 text-blue-500" /> {t("nav.messages", "Messages")}
+                      <MessageSquare className="w-4 h-4 mr-2 text-primary" /> {t("nav.messages", "Messages")}
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="rounded-lg">
@@ -187,13 +188,13 @@ const Header = () => {
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="rounded-lg">
                     <Link to="/notifications" className="cursor-pointer">
-                      <Bell className="w-4 h-4 mr-2 text-orange-500" /> {t("nav.notifications", "Notifications")}
+                      <Bell className="w-4 h-4 mr-2 text-primary" /> {t("nav.notifications", "Notifications")}
                     </Link>
                   </DropdownMenuItem>
                   {(isOwner || isAdmin) && (
                     <DropdownMenuItem asChild className="rounded-lg">
                       <Link to="/owner" className="cursor-pointer">
-                        <Building2 className="w-4 h-4 mr-2 text-purple-500" />
+                        <Building2 className="w-4 h-4 mr-2 text-primary" />
                         {isAdmin ? t("nav.manageRooms", "Manage Rooms") : t("nav.myRooms", "My Listings")}
                       </Link>
                     </DropdownMenuItem>
@@ -302,7 +303,7 @@ const Header = () => {
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 )}
               >
-                <Shield className="w-4 h-4 text-amber-500" />
+                <Shield className="w-4 h-4 text-primary" />
                 {t("nav.adminDashboard", "Admin Console")}
               </Link>
             )}
@@ -331,7 +332,7 @@ const Header = () => {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center gap-2 p-2.5 rounded-lg border border-border text-xs font-semibold text-foreground hover:bg-muted"
                     >
-                      <MessageSquare className="w-4 h-4 text-blue-500" />
+                      <MessageSquare className="w-4 h-4 text-primary" />
                       {t("nav.messages", "Messages")}
                     </Link>
                   </div>

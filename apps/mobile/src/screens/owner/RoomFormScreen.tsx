@@ -148,7 +148,7 @@ const RoomFormScreen: React.FC = () => {
           <View key={i} style={styles.thumbWrap}>
             <Image source={{ uri: img.url }} style={styles.thumb} />
             <TouchableOpacity onPress={() => removeImage(i)} style={styles.thumbX}>
-              <MaterialCommunityIcons name="close" size={16} color="#fff" />
+              <MaterialCommunityIcons name="close" size={16} color={colors.white} />
             </TouchableOpacity>
           </View>
         ))}

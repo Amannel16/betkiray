@@ -1,4 +1,11 @@
+import plugin from "tailwindcss/plugin";
+import animate from "tailwindcss-animate";
+import { brand } from "../../packages/shared/src/brand";
 import type { Config } from "tailwindcss";
+
+const channels = (hex: string) => hex.slice(1).match(/.{2}/g)!.map(value => parseInt(value, 16)).join(" ");
+const kebab = (key: string) => key.replace(/[A-Z]/g, letter => "-"+letter.toLowerCase());
+const rgb = (name: string) => "rgb(var(--"+name+") / <alpha-value>)";
 
 export default {
   darkMode: ["class"],
@@ -22,52 +29,58 @@ export default {
         display: ["Playfair Display", "Georgia", "serif"],
       },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        brand: {
+          blue: rgb("brand-primary-rgb"), hover: rgb("brand-primary-hover-rgb"),
+          dark: rgb("brand-primary-dark-rgb"), light: rgb("brand-primary-light-rgb"),
+          orange: rgb("brand-orange-rgb"), "orange-hover": rgb("brand-orange-hover-rgb"),
+          "orange-light": rgb("brand-orange-light-rgb"), ink: rgb("brand-text-primary-rgb"),
+        },
+        border: rgb("border"),
+        input: rgb("input"),
+        ring: rgb("ring"),
+        background: rgb("background"),
+        foreground: rgb("foreground"),
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: rgb("primary"),
+          foreground: rgb("primary-foreground"),
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: rgb("secondary"),
+          foreground: rgb("secondary-foreground"),
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
+          DEFAULT: rgb("destructive"),
+          foreground: rgb("destructive-foreground"),
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: rgb("muted"),
+          foreground: rgb("muted-foreground"),
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: rgb("accent"),
+          foreground: rgb("accent-foreground"),
         },
         success: {
-          DEFAULT: "hsl(var(--success))",
-          foreground: "hsl(var(--success-foreground))",
+          DEFAULT: rgb("success"),
+          foreground: rgb("success-foreground"),
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+          DEFAULT: rgb("popover"),
+          foreground: rgb("popover-foreground"),
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: rgb("card"),
+          foreground: rgb("card-foreground"),
         },
         sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+          DEFAULT: rgb("sidebar-background"),
+          foreground: rgb("sidebar-foreground"),
+          primary: rgb("sidebar-primary"),
+          "primary-foreground": rgb("sidebar-primary-foreground"),
+          accent: rgb("sidebar-accent"),
+          "accent-foreground": rgb("sidebar-accent-foreground"),
+          border: rgb("sidebar-border"),
+          ring: rgb("sidebar-ring"),
         },
       },
       borderRadius: {
@@ -111,5 +124,11 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate, plugin(({ addBase }) => {
+    const variables = Object.entries(brand).flatMap(([key, value]) => {
+      const name = "--brand-"+kebab(key);
+      return [[name, value], [name+"-rgb", channels(value)]];
+    });
+    addBase({ ":root": Object.fromEntries(variables) });
+  })],
 } satisfies Config;

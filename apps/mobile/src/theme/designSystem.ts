@@ -19,21 +19,21 @@ export const designSystem = {
   },
   shadows: {
     sm: {
-      shadowColor: "#1F1B18",
+      shadowColor: colors.text,
       shadowOffset: { width: 0, height: 1 },
       shadowOpacity: 0.05,
       shadowRadius: 3,
       elevation: 2,
     },
     md: {
-      shadowColor: "#1F1B18",
+      shadowColor: colors.text,
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.1,
       shadowRadius: 8,
       elevation: 4,
     },
     lg: {
-      shadowColor: "#1F1B18",
+      shadowColor: colors.text,
       shadowOffset: { width: 0, height: 6 },
       shadowOpacity: 0.15,
       shadowRadius: 16,
@@ -47,6 +47,6 @@ export const designSystem = {
     bodyBold: { fontSize: 15, fontWeight: "700" as const, lineHeight: 20, color: colors.text },
     body: { fontSize: 14, fontWeight: "400" as const, lineHeight: 20, color: colors.text },
     caption: { fontSize: 12, fontWeight: "500" as const, lineHeight: 16, color: colors.muted },
-    button: { fontSize: 15, fontWeight: "700" as const, color: "#FFFFFF" },
+    button: { fontSize: 15, fontWeight: "700" as const, color: colors.white },
   },
 };

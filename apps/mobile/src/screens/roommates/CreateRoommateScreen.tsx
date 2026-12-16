@@ -535,7 +535,7 @@ export const CreateRoommateScreen: React.FC = () => {
                 style={{ position: "absolute", top: 2, right: 2, backgroundColor: "rgba(0,0,0,0.6)", borderRadius: 10, padding: 2 }}
                 onPress={() => handleRemoveImage(idx)}
               >
-                <MaterialCommunityIcons name="close" size={12} color="#fff" />
+                <MaterialCommunityIcons name="close" size={12} color={colors.white} />
               </TouchableOpacity>
             </View>
           ))}
@@ -562,7 +562,7 @@ export const CreateRoommateScreen: React.FC = () => {
         disabled={isSubmitting}
       >
         {isSubmitting ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={colors.white} />
         ) : (
           <Text style={styles.submitBtnText}>
             {isEdit ? t("roommates.form.saveBtn", "Update Listing") : t("roommates.form.publishBtn", "Publish Roommate Listing")}
@@ -595,7 +595,7 @@ const styles = StyleSheet.create({
   },
   activeToggle: { backgroundColor: colors.primary },
   toggleText: { fontSize: 12, fontWeight: "700", color: colors.muted },
-  activeToggleText: { color: "#fff" },
+  activeToggleText: { color: colors.white },
   field: { gap: 6 },
   label: { fontSize: 13, fontWeight: "600", color: colors.text },
   input: {
@@ -665,7 +665,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   chipTextActive: {
-    color: "#fff",
+    color: colors.white,
   },
   submitBtn: {
     backgroundColor: colors.primary,
@@ -675,7 +675,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     ...designSystem.shadows.sm,
   },
-  submitBtnText: { color: "#fff", fontWeight: "800", fontSize: 15 },
+  submitBtnText: { color: colors.white, fontWeight: "800", fontSize: 15 },
   uploadBtn: {
     flexDirection: "row",
     alignItems: "center",

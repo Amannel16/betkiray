@@ -15,7 +15,7 @@ const MobileNav = () => {
     { href: "/messages", label: t("nav.chat"), icon: MessageSquare },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => path === "/" ? /^\/(en|am|om|ti|sid)?$/.test(location.pathname) : location.pathname === path || location.pathname.startsWith(path + "/");
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-card/95 backdrop-blur-lg border-t border-border pb-safe">
@@ -25,11 +25,12 @@ const MobileNav = () => {
             key={item.href}
             to={item.href}
             aria-label={item.label}
+            aria-current={isActive(item.href) ? "page" : undefined}
             title={item.label}
             className={cn(
               "flex items-center justify-center p-2.5 rounded-xl transition-all",
               isActive(item.href)
-                ? "text-primary bg-primary/10"
+                ? "text-primary bg-accent ring-1 ring-brand-orange"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
             )}
           >

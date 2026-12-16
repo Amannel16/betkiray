@@ -5,7 +5,7 @@ import Field from "../../components/Field";
 import Button from "../../components/Button";
 import { colors } from "../../theme/colors";
 
-const logoAsset = require("../../../assets/yegnabet-logo.png");
+const logoAsset = require("../../../assets/BetKiray-Logo.png");
 
 const SignInScreen: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
   const { signIn } = useAuth();
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 20,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.white,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1.5,
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   },
   title: { fontSize: 32, fontWeight: "800", color: colors.primary, textAlign: "center" },
   subtitle: { textAlign: "center", color: colors.muted, marginBottom: 12 },
-  card: { backgroundColor: "#fff", padding: 20, borderRadius: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
+  card: { backgroundColor: colors.white, padding: 20, borderRadius: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
   link: { color: colors.primary, textAlign: "center", marginTop: 8, fontWeight: "600" },
 });
 

@@ -127,7 +127,7 @@ export const RoommatesScreen: React.FC = () => {
             style={styles.heartBtn}
             onPress={() => handleSaveToggle(item.id)}
           >
-            <MaterialCommunityIcons name="heart-outline" size={18} color="#fff" />
+            <MaterialCommunityIcons name="heart-outline" size={18} color={colors.white} />
           </TouchableOpacity>
         </View>
 
@@ -252,7 +252,7 @@ export const RoommatesScreen: React.FC = () => {
               name="home-heart"
               size={18}
               color={
-                selectedType === RoommateListingType.OFFERING_SHARED_ROOM ? "#fff" : colors.muted
+                selectedType === RoommateListingType.OFFERING_SHARED_ROOM ? colors.white : colors.muted
               }
             />
             <Text
@@ -278,7 +278,7 @@ export const RoommatesScreen: React.FC = () => {
               name="account-search"
               size={18}
               color={
-                selectedType === RoommateListingType.SEEKING_ROOMMATE ? "#fff" : colors.muted
+                selectedType === RoommateListingType.SEEKING_ROOMMATE ? colors.white : colors.muted
               }
             />
             <Text
@@ -338,7 +338,7 @@ export const RoommatesScreen: React.FC = () => {
         activeOpacity={0.85}
         onPress={() => navigation.navigate("CreateRoommate")}
       >
-        <MaterialCommunityIcons name="plus" size={24} color="#fff" />
+        <MaterialCommunityIcons name="plus" size={24} color={colors.white} />
         <Text style={styles.fabText}>{t("roommates.browse.postBtn", "Post Listing")}</Text>
       </TouchableOpacity>
 
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   activeTabText: {
-    color: "#fff",
+    color: colors.white,
   },
   listContent: {
     padding: designSystem.spacing.md,
@@ -476,7 +476,7 @@ const styles = StyleSheet.create({
     borderRadius: designSystem.borderRadius.sm,
   },
   badgeText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 11,
     fontWeight: "700",
   },
@@ -617,7 +617,7 @@ const styles = StyleSheet.create({
     ...designSystem.shadows.md,
   },
   fabText: {
-    color: "#fff",
+    color: colors.white,
     fontWeight: "800",
     fontSize: 14,
   },

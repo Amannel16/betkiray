@@ -104,7 +104,7 @@ export const ReportModal: React.FC<Props> = ({ visible, onClose, room }) => {
             variant="danger"
             onPress={handleSubmitReport}
             loading={loading}
-            icon={<MaterialCommunityIcons name="alert-circle-outline" size={18} color="#fff" />}
+            icon={<MaterialCommunityIcons name="alert-circle-outline" size={18} color={colors.white} />}
             style={{ marginTop: 12 }}
           />
         </View>
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   container: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 20,
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   chipTextActive: {
-    color: "#fff",
+    color: colors.white,
   },
   detailsInput: {
     backgroundColor: colors.bg,

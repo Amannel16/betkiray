@@ -156,7 +156,7 @@ const RoomDetailScreen: React.FC = () => {
 
           {/* Photo Counter Overlay */}
           <View style={styles.galleryTag}>
-            <MaterialCommunityIcons name="camera" size={13} color="#fff" />
+            <MaterialCommunityIcons name="camera" size={13} color={colors.white} />
             <Text style={styles.galleryTagText}>
               {idx + 1} / {images.length}
             </Text>
@@ -182,7 +182,7 @@ const RoomDetailScreen: React.FC = () => {
               </View>
             </View>
             <TouchableOpacity onPress={handleToggleFav} style={[styles.favBtn, fav && styles.favBtnActive]}>
-              <MaterialCommunityIcons name={fav ? "heart" : "heart-outline"} size={24} color={fav ? "#fff" : colors.primary} />
+              <MaterialCommunityIcons name={fav ? "heart" : "heart-outline"} size={24} color={fav ? colors.white : colors.primary} />
             </TouchableOpacity>
           </View>
 
@@ -278,7 +278,7 @@ const RoomDetailScreen: React.FC = () => {
         <Button
           title={user ? "Call Landlord" : "Sign In to Call"}
           onPress={handleCall}
-          icon={<MaterialCommunityIcons name="phone" size={18} color="#fff" />}
+          icon={<MaterialCommunityIcons name="phone" size={18} color={colors.white} />}
           style={{ flex: 1.2 }}
         />
       </View>
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   galleryTagText: {
-    color: "#fff",
+    color: colors.white,
     fontSize: 12,
     fontWeight: "700",
   },
@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255, 255, 255, 0.5)",
   },
   dotActive: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     width: 18,
   },
   body: {
@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
   },
   favBtnActive: {
     backgroundColor: colors.primary,
@@ -417,7 +417,7 @@ const styles = StyleSheet.create({
   },
   specCard: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     padding: 12,
     borderRadius: 12,
     alignItems: "center",
@@ -454,7 +454,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 8,
@@ -470,7 +470,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     padding: 14,
     borderRadius: 14,
     borderWidth: 1,
@@ -530,7 +530,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: "#fff",
+    backgroundColor: colors.white,
     flexDirection: "row",
     padding: 14,
     gap: 10,

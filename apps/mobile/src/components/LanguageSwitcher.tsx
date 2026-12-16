@@ -27,10 +27,10 @@ const LanguageSwitcher: React.FC<{ visible: boolean; onClose: () => void }> = ({
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.4)", justifyContent: "flex-end" },
-  sheet: { backgroundColor: "#fff", padding: 20, borderTopLeftRadius: 20, borderTopRightRadius: 20, gap: 8 },
+  sheet: { backgroundColor: colors.white, padding: 20, borderTopLeftRadius: 20, borderTopRightRadius: 20, gap: 8 },
   title: { fontSize: 18, fontWeight: "700", marginBottom: 8, color: colors.text },
   item: { paddingVertical: 14, paddingHorizontal: 12, borderRadius: 10 },
-  itemActive: { backgroundColor: "#FCE9DE" },
+  itemActive: { backgroundColor: colors.primaryLight },
   itemText: { fontSize: 16, color: colors.text },
   itemTextActive: { color: colors.primary, fontWeight: "700" },
 });

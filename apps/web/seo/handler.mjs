@@ -17,12 +17,16 @@ async function snapshot() {
   return pending;
 }
 export async function handle(req,res,template) {
+  const u=new URL(req.url,"http://localhost");
+  if (u.pathname === "/googlecf6e653d0972d669.html") {
+    const verification = readFileSync(new URL("../public/googlecf6e653d0972d669.html", import.meta.url));
+    return res.writeHead(200, {"Content-Type":"text/html; charset=utf-8"}).end(verification);
+  }
   const origin=new URL(process.env.SITE_URL||"http://localhost:8080").origin;
   if(!process.env.SITE_URL && (process.env.VERCEL || process.env.NODE_ENV==="production")) {
     res.setHeader("X-Robots-Tag","noindex");
     return res.writeHead(503).end("Missing SITE_URL");
   }
-  const u=new URL(req.url,"http://localhost");
   const fragment=u.pathname==="/_seo";
   const path=fragment?u.searchParams.get("path")||"/":u.pathname;
   function send(status,mime,data) {

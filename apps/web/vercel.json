@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/page.mjs": {
-      "includeFiles": "{dist/index.html,src/i18n/locales/*.json}"
+      "includeFiles": "{dist/index.html,src/i18n/locales/*.json,public/googlecf6e653d0972d669.html}"
     }
   },
   "rewrites": [

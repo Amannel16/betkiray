@@ -22,6 +22,7 @@ FROM node:20-alpine AS runner
 WORKDIR /app
 COPY --from=builder /app/apps/web/dist ./dist
 COPY --from=builder /app/apps/web/seo ./seo
+COPY --from=builder /app/apps/web/public/googlecf6e653d0972d669.html ./public/
 COPY --from=builder /app/apps/web/src/i18n/locales ./src/i18n/locales
 EXPOSE 8080
 CMD ["node","seo/server.mjs"]

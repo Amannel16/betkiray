@@ -4,10 +4,21 @@
       "includeFiles": "{dist/index.html,src/i18n/locales/*.json,public/googlecf6e653d0972d669.html}"
     }
   },
-  "rewrites": [
+  "routes": [
     {
-      "source": "/:route*",
-      "destination": "/api/page?route=:route*"
+      "src": "^/$",
+      "dest": "/api/page?route="
+    },
+    {
+      "src": "^/index\\.html$",
+      "dest": "/api/page?route=index.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/(.*)$",
+      "dest": "/api/page?route=$1"
     }
   ]
 }

@@ -5,7 +5,10 @@ import {gzipSync} from "node:zlib";
 let pending;
 async function snapshot() {
   if (!pending) {
-    const api=process.env.SEO_API_URL||process.env.VITE_API_URL||"http://localhost:4000/api/v1";
+    const defaultApi = process.env.VERCEL && new URL(process.env.SITE_URL || "http://localhost").hostname === "betkirayet.vercel.app"
+      ? "https://betkiray-2g14.vercel.app/api/v1"
+      : "http://localhost:4000/api/v1";
+    const api=process.env.SEO_API_URL||process.env.VITE_API_URL||defaultApi;
     pending=fetch(api.replace(/\/$/,"")+"/discovery",{signal:AbortSignal.timeout(4000)})
       .then(async r=>{
         if(!r.ok) throw Error("Inventory unavailable");
